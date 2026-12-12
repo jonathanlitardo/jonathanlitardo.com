@@ -77,7 +77,7 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 4. **`/resume`:**
    - Shows one sanitized PDF, `public/Jonathan_Litardo_Resume.pdf`, compiled in the private `resume` repository and copied here by hand (see ADR-001, decision 6)
    - Desktop (`md:`): heading, one-line subtitle, `Download PDF` and `Open in new tab` buttons, then the PDF in a bordered `<iframe>` with US Letter proportions (`aspect-[8.5/11]`), so the single page fills the frame. `#toolbar=0&navpanes=0&view=FitH` hides the viewer’s toolbar and sidebar in Chromium; other browsers may ignore it
-   - Mobile: no iframe, because phones crop or block embedded PDFs. `Download PDF` and `Open full-screen PDF` buttons, then `public/resume-preview.webp`, an image of the page in a white bordered frame (`.resume-zoom-frame`, at most `75dvh` tall). Below `sm:` the image keeps its full `1236px` width and visitors pan inside the frame; from `sm:` it fits the frame width. CSS only, and pinch-to-zoom still works
+   - Mobile: no iframe, because phones crop or block embedded PDFs. `Download PDF` and `Open full-screen PDF` buttons, then `public/resume-preview.webp`, an image of the page in a white bordered frame. It fits the screen width, and visitors can pinch to zoom
    - If the preview is missing at build time, a `surface` card with the same two buttons replaces it
    - If the PDF is missing at build time, a short note replaces the buttons and iframe
 5. **`/shelf`:**

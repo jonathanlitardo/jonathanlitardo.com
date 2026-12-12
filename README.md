@@ -1,43 +1,19 @@
-# Astro Starter Kit: Minimal
+# jonathanlitardo.com
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Personal cybersecurity engineering publication, AI/IAM lab case studies, technical write-ups, and dual-format resume built with **Astro**, **Tailwind CSS v4**, and **MDX**, deployed statically on **Cloudflare Pages**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Architecture & Security Documentation
+- [`docs/ADR-001-stack.md`](docs/ADR-001-stack.md) — Architecture decisions, stack trade-offs, and public/private PII boundary
+- [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md) — Threat matrix, security controls, and build-time dependency triage
+- [`docs/DESIGN-SPEC.md`](docs/DESIGN-SPEC.md) — Editorial design tokens, routes, responsive rules, and performance budget
+- [`public/_headers`](public/_headers) — Cloudflare Pages HTTP security headers (strict CSP, HSTS, `X-Frame-Options: DENY`)
+- [`public/.well-known/security.txt`](public/.well-known/security.txt) — RFC 9116 vulnerability disclosure contact
 
-## 🚀 Project Structure
+## Local Development
 
-Inside of your Astro project, you'll see the following folders and files:
+```bash
+npm ci               # Clean install from lockfile
+npm run dev          # Local dev server
+npm run build        # TypeScript check (astro check) + static build
+npm run build:resume # Compile resume/resume.typ -> public/resume.pdf
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

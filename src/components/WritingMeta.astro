@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/writing';
+
+interface Props {
+  type: CollectionEntry<'writing'>['data']['type'];
+  date: Date;
+  minutes?: number;
+  class?: string;
+}
+
+const { type, date, minutes, class: className } = Astro.props;
+---
+
+<p
+  class:list={[
+    'flex flex-wrap gap-x-4 font-mono text-[0.8125rem] leading-7 text-muted',
+    className,
+  ]}
+>
+  <span class="font-medium text-ink-secondary">{type}</span>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+  {minutes && <span>{minutes} min read</span>}
+</p>

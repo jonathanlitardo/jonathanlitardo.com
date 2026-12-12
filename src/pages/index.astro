@@ -1,46 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import AuditExcerpt from '../components/AuditExcerpt.astro';
+import WritingMeta from '../components/WritingMeta.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedWriting } from '../lib/writing';
 
 const [featured] = (
   await getCollection('projects', ({ data }) => data.featured && !data.draft)
 ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-interface WritingEntry {
-  title: string;
-  type: 'WRITE-UP' | 'BLOG';
-  date: Date;
-  summary: string;
-  href?: string;
-}
-
-// Placeholders. Slice 3 replaces this array with the latest three entries from the
-// writing collection; the markup below only needs this shape. Entries without an
-// href render as plain text, so nothing links to a post that does not exist.
-const latestWriting: WritingEntry[] = [
-  {
-    title: 'Testing delegated agent access after revocation',
-    type: 'WRITE-UP',
-    date: new Date('2026-12-08'),
-    summary: 'How to check that a revoked delegation stops working everywhere it was used.',
-  },
-  {
-    title: 'Why agents need their own identities',
-    type: 'BLOG',
-    date: new Date('2026-11-24'),
-    summary: 'What an audit log loses when an agent acts with a person’s credentials.',
-  },
-  {
-    title: 'Mapping effective IAM permissions before an agent gets them',
-    type: 'WRITE-UP',
-    date: new Date('2026-11-10'),
-    summary: 'Working out what a role can really do before handing it to an agent.',
-  },
-];
-
-// Frontmatter dates parse as UTC midnight, so format in UTC to keep the same day.
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+const latestWriting = (await getPublishedWriting()).slice(0, 3);
 ---
 
 <BaseLayout
@@ -96,23 +65,19 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZ
       </h2>
       <ul class="mt-6 divide-y divide-line">
         {
-          latestWriting.map(({ title, type, date, summary, href }) => (
+          latestWriting.map(({ id, data }) => (
             <li class="py-6 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
-              <p class="flex gap-4 font-mono text-[0.8125rem] leading-7 text-muted md:flex-col md:gap-0">
-                <span class="font-medium text-ink-secondary">{type}</span>
-                <time datetime={date.toISOString().slice(0, 10)}>{dateFormat.format(date)}</time>
-              </p>
+              <WritingMeta type={data.type} date={data.date} class="md:flex-col" />
               <div class="mt-1 md:mt-0">
                 <h3 class="text-lg font-medium leading-7">
-                  {href ? (
-                    <a href={href} class="hover:text-accent hover:underline hover:underline-offset-4">
-                      {title}
-                    </a>
-                  ) : (
-                    title
-                  )}
+                  <a
+                    href={`/writing/${id}`}
+                    class="hover:text-accent hover:underline hover:underline-offset-4"
+                  >
+                    {data.title}
+                  </a>
                 </h3>
-                <p class="mt-1 text-ink-secondary">{summary}</p>
+                <p class="mt-1 text-ink-secondary">{data.summary}</p>
               </div>
             </li>
           ))

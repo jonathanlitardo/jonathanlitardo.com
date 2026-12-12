@@ -1,0 +1,128 @@
+---
+title: Mapping effective IAM permissions before an agent gets them
+type: WRITE-UP
+date: 2026-11-10
+summary: Working out what a role can really do before handing it to an agent.
+tags:
+  - iam
+  - aws
+  - ai-agents
+relatedProject: acme-agent-identity-lab
+---
+
+The policy attached to an AWS role tells you what someone meant to grant. What the role can really do also depends on several other policies, some of them outside the role and some outside the account.
+
+A person holding a role with too much access may never notice. An agent tries things. Before it gets a role, you want a list of what that role can do, and evidence for each line.
+
+This walkthrough maps one role, `acme-invoice-agent`, which should read invoices from one S3 bucket and nothing else. Acme is fictional, the account ID is a documentation placeholder, and the sample output is illustrative. All the mapping steps are read-only, so run them with read-only credentials.
+
+## Step 1: Collect every layer
+
+| Layer | Where it lives | What it does |
+|---|---|---|
+| Identity policies | On the role, managed and inline | Grant access |
+| Permissions boundary | On the role | Caps what identity policies can grant |
+| Session policy | Passed when the role is assumed | Caps that one session |
+| Service control policies (SCPs) | Organization root, OUs, account | Cap principals in member accounts |
+| Resource control policies (RCPs) | Organization root, OUs, account | Cap access to resources in member accounts |
+| Resource policies | On the bucket, queue, or key | Can grant access on their own |
+
+One call returns the roles in the account with their inline policies, attached policies, trust policies, and boundaries, plus the text of your customer managed policies:
+
+```bash
+aws iam get-account-authorization-details \
+  --filter Role LocalManagedPolicy > iam-snapshot.json
+```
+
+Add `AWSManagedPolicy` to the filter if the role uses any.
+
+SCPs need a separate call, from the management account or a delegated administrator:
+
+```bash
+aws organizations list-policies-for-target \
+  --target-id 111122223333 \
+  --filter SERVICE_CONTROL_POLICY
+```
+
+This lists only the policies attached directly to that target. Repeat it for each parent OU and the root, and again with `RESOURCE_CONTROL_POLICY`.
+
+Then read the resource policies on whatever the agent will touch. For a bucket, that is `aws s3api get-bucket-policy`.
+
+## Step 2: Combine them
+
+Three rules cover most cases inside one account:
+
+1. An explicit `Deny` in any layer wins.
+2. Otherwise, an identity policy has to allow the action, and every cap that applies has to allow it too.
+3. A resource policy can grant access without help from an identity policy. SCPs and RCPs still apply.
+
+The third rule hides a trap. If a bucket policy names the **role** ARN, the permissions boundary and session policy still limit the grant. If it names a **role session** ARN, the grant goes straight to the session, and an implicit deny in the boundary or session policy doesn’t limit it. Search resource policies for `assumed-role` before you rely on a boundary.
+
+## Step 3: Simulate the actions that matter
+
+Reading JSON gets unreliable after the second policy. Ask IAM to evaluate the role instead, and include actions you expect to fail:
+
+```bash
+aws iam simulate-principal-policy \
+  --policy-source-arn arn:aws:iam::111122223333:role/acme-invoice-agent \
+  --action-names s3:GetObject s3:PutObject s3:DeleteObject \
+  --resource-arns "arn:aws:s3:::acme-invoices/*" \
+  --query 'EvaluationResults[].[EvalActionName,EvalDecision]' \
+  --output text
+```
+
+```text
+# Illustrative output
+s3:GetObject     allowed
+s3:PutObject     implicitDeny
+s3:DeleteObject  explicitDeny
+```
+
+The two denials are different. `implicitDeny` means an allow is missing in at least one layer, so a later policy change could add it. `explicitDeny` means a policy blocks it, and a new `Allow` won’t change that.
+
+### What the simulator leaves out
+
+- It doesn’t evaluate RCPs, and it doesn’t support resource policies for roles. Check both by hand.
+- It can’t guess the value of a condition key. Unmet keys come back in `MissingContextValues`, so read that field before you trust a denial.
+- If you leave out `--resource-arns`, it tests against `*`. A grant scoped to one resource can then look like a denial.
+- It makes no real request. The result is a prediction.
+
+## Step 4: Look for ways around the list
+
+Some permissions matter because of what they lead to. Check these even if nobody asked for them:
+
+- **`iam:PassRole` with a compute action.** A role that can pass any role and create a Lambda function can run code as any stronger role that trusts Lambda.
+- **`lambda:UpdateFunctionCode`.** Replacing the code of an existing function borrows that function’s role.
+- **`iam:CreatePolicyVersion`, `iam:PutRolePolicy`, `iam:AttachRolePolicy`.** Any of them can let a role expand its own permissions.
+- **`sts:AssumeRole`.** Every role it can reach belongs on the map, so repeat the exercise there.
+
+Simulate each one against the ARN you are worried about:
+
+```bash
+aws iam simulate-principal-policy \
+  --policy-source-arn arn:aws:iam::111122223333:role/acme-invoice-agent \
+  --action-names iam:PassRole sts:AssumeRole \
+  --resource-arns arn:aws:iam::111122223333:role/acme-admin
+```
+
+## Step 5: Write it down, then test it
+
+Finish with a short record that someone else can check:
+
+```yaml
+# Illustrative record
+role: acme-invoice-agent
+can:
+  - s3:GetObject on acme-invoices/*
+cannot:
+  - s3:PutObject on acme-invoices/*      # implicitDeny
+  - s3:DeleteObject on acme-invoices/*   # explicitDeny, SCP
+  - iam:PassRole on acme-admin           # implicitDeny
+checked_by_hand:
+  - RCPs on the account and its parent OUs
+  - acme-invoices bucket policy
+```
+
+Then assume the role in a test account and make one real call for each line, including the ones that should fail. If you want S3 object reads and writes in CloudTrail, turn on data events first, because they are not logged by default.
+
+When the real decisions match the record, the agent can have the role. Keep the record and run it again when a policy changes. It is also your baseline for spotting an agent that tries something off the list.

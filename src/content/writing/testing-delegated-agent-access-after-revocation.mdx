@@ -7,7 +7,106 @@ tags:
   - iam
   - ai-agents
 relatedProject: acme-agent-identity-lab
-draft: true
 ---
 
-Draft. Not written yet.
+{/*
+  The log under "Reading the result" is illustrative. Replace it, and the sentence that
+  introduces it, when real lab logs are ready.
+*/}
+
+A user delegates one scope to an AI agent, then changes their mind and revokes it. The API answers `200 OK`. That tells you the request was accepted. It does not tell you the agent has lost access.
+
+This write-up describes how to test the second part. The examples use Acme, the fictional company in my agent identity lab, where an agent holds a delegated `invoices:read` scope. The log below is illustrative, not output from a real run.
+
+## Why the revocation response is not enough
+
+In OAuth, the revocation endpoint returns `200` when it revokes a token. It also returns `200` when the token was invalid to begin with ([RFC 7009, section 2.2](https://www.rfc-editor.org/rfc/rfc7009#section-2.2)). So the response cannot be your evidence.
+
+The evidence is what the resource does next. If the agent repeats a read that worked a moment ago, the invoice API has to refuse it.
+
+## Where access can survive
+
+Before writing the test, list every place that could still honor the old delegation.
+
+### Self-contained tokens
+
+A service that validates a signed token locally checks the signature and the expiry time. It never asks whether the delegation still exists, so the token works until it expires.
+
+### Cached decisions
+
+A gateway or policy engine may store an `ALLOW` for a minute to save a lookup. Revocation takes effect when that entry expires, not when the user clicks the button.
+
+### Refresh tokens
+
+Killing the access token does little if the agent can trade a refresh token for a new one.
+
+### Sub-delegations
+
+An agent may have passed part of its access to a second agent or a tool. Revoking the parent should revoke the children, and that only happens if the system recorded the link between them.
+
+### Work already running
+
+A job that checked permission at the start may keep reading for an hour. Revocation has to reach the job, not only the next login.
+
+## The test
+
+Prove access works, revoke it, then repeat the same call with the same token at fixed times. The last checkpoint should fall after the token’s normal expiry.
+
+```python
+# Sketch. `call` and `revoke` stand in for your own API client.
+import time
+
+CHECKPOINTS = [0, 5, 30, 60, 300, 1000]  # seconds; token lifetime is 900
+
+# Control: without this, a later DENY proves nothing.
+assert call("invoices.read", token) == "ALLOW"
+
+start = time.monotonic()
+revoke(delegation_id)
+
+for checkpoint in CHECKPOINTS:
+    time.sleep(max(0, start + checkpoint - time.monotonic()))
+    print(f"+{checkpoint}s invoices.read {call('invoices.read', token)}")
+```
+
+Then run the other paths from the list above: redeem the refresh token, call the API as the sub-agent, and check whether a running job stops.
+
+Add one more control: a second agent with its own delegation from the same user. It should keep working. If it stops too, the revocation was broader than the user asked for.
+
+## Reading the result
+
+Here is what the combined log could look like. These rows are illustrative.
+
+```text
+TIME    ACTOR      OPERATION           DECISION
+before  agent-a    invoices.read       ALLOW
++0s     user       delegation.revoke   ALLOW
++0s     agent-a    invoices.read       ALLOW
++5s     agent-a    invoices.read       ALLOW
++30s    agent-a    invoices.read       ALLOW
++60s    agent-a    invoices.read       DENY
++60s    agent-a    token.refresh       DENY
++60s    sub-agent  invoices.read       DENY
++60s    agent-b    invoices.read       ALLOW
++300s   agent-a    invoices.read       DENY
++1000s  agent-a    invoices.read       DENY
+```
+
+In this example, access outlived the revocation by somewhere between 30 and 60 seconds. The timing also hints at the cause:
+
+- **`DENY` well before the token expires**, as here, suggests the service does check the delegation but holds a cached answer for a while.
+- **`DENY` only after the token expires** suggests nothing checks the delegation, and expiry did the work.
+- **`ALLOW` after the token expires** means another path is still open, such as a refresh.
+
+Check the reason for each `DENY` as well. A timeout, a rate limit, or a malformed request also fails, and none of them show that revocation works.
+
+## What to do about the gap
+
+Some delay may be acceptable, but someone should choose it. For reading invoices, a minute could be fine. For sending payments, it probably isn’t.
+
+- Shorten token lifetimes, so that expiry is a useful backstop.
+- Check the delegation on every call for sensitive operations, and skip the cache.
+- Put the delegation ID in every token and log line, so that revoking one ID covers everything derived from it.
+- Have long-running jobs check again before each batch or side effect.
+
+Write the longest acceptable delay into the test as a limit. Then a change that stretches the gap fails a test before it causes an incident.

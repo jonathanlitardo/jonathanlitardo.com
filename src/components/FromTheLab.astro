@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary } = project.data;
+const href = `/projects/${project.id}`;
+---
+
+<aside aria-labelledby="from-the-lab" class="rounded-md border border-line bg-tint p-5 sm:p-6">
+  <p class="font-mono text-[0.8125rem] font-medium text-muted">FROM THE LAB</p>
+  <h2 id="from-the-lab" class="mt-2 text-lg font-semibold leading-7">
+    <a href={href} class="hover:text-accent hover:underline hover:underline-offset-4">{title}</a>
+  </h2>
+  <p class="mt-2 text-ink-secondary">{summary}</p>
+  <p class="mt-2">
+    <a href={href} class="text-link inline-block py-2.5">
+      View case study<span class="sr-only">: {title}</span>{' '}
+      <span aria-hidden="true">→</span>
+    </a>
+  </p>
+</aside>

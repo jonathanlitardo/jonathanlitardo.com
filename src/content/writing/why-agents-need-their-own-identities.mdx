@@ -1,0 +1,47 @@
+---
+title: Why agents need their own identities
+type: BLOG
+date: 2026-11-24
+summary: What an audit log loses when an agent acts with a person’s credentials.
+tags:
+  - iam
+  - ai-agents
+---
+
+The fastest way to give an AI agent access to something is to hand it a person’s credentials. Paste in an API key, reuse a browser session, or let it run in a terminal that is already signed in. It works on the first try, and nobody has to file a ticket.
+
+The cost shows up later, when someone has to explain what happened.
+
+## The log stops telling you who acted
+
+Suppose an audit log says that Maria exported 4,000 customer records at 2:14 a.m. If Maria’s agent shares her credentials, that line has at least three readings. Maria ran the export. Maria asked the agent to run it. Or the agent read a document with instructions hidden in it and ran the export without her knowing.
+
+Those are three different incidents with three different responses, and the log can’t separate them. The information wasn’t deleted. It was never recorded, because the system saw one identity.
+
+You can try to reconstruct it from IP addresses, user agents, and timing. That is guesswork, and it gets worse when the agent runs on Maria’s own laptop.
+
+## Permissions stop fitting the job
+
+People collect access over the years. An agent that borrows a person’s credentials gets all of it, whatever the task. An agent asked to summarize invoices can also approve them if Maria can.
+
+With its own identity, the agent can start from nothing and receive only what the task needs. The limit is enforced by the system that holds the data, not by a sentence in a prompt. A prompt is an instruction the agent might not follow. A missing permission is a request that fails.
+
+## Revocation becomes all or nothing
+
+When an agent misbehaves, you want to stop the agent. If it shares Maria’s credentials, the only switch is Maria’s. Turning it off locks her out of her work and breaks whatever else used the same key, which is a strong reason to hesitate at exactly the wrong moment.
+
+A separate identity gives you a separate switch.
+
+## Both names belong in the record
+
+The answer isn’t to log the agent and forget the person. An agent usually acts for someone, and the record should keep both: who did it, and on whose behalf.
+
+There are standard ways to write that down. OAuth 2.0 Token Exchange defines an `act` claim that names the acting party separately from the subject of the token ([RFC 8693, section 4.1](https://www.rfc-editor.org/rfc/rfc8693#section-4.1)). The log line changes from “Maria exported records” to “Maria’s export agent exported records for Maria, under a delegation she created on Monday.”
+
+That version gives a detection engineer something to work with. An agent identity has a narrow job, so it has a narrow pattern. An invoice agent that suddenly lists users stands out. The same call from Maria’s account may not.
+
+## Where to start
+
+You don’t need a new platform for this. Pick one agent that runs on someone’s credentials today. Give it its own identity, grant it only what its task needs, and make sure the log shows both names. Then revoke it and check that Maria can still work.
+
+If you can’t do that last step cleanly, you’ve found the next thing to fix.

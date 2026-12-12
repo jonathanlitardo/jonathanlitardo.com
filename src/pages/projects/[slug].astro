@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, environment, builtWith, evidence, repoUrl } = project.data;
+const { title, summary, environment, builtWith, evidence, role, status, repoUrl } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -29,6 +29,8 @@ const { Content } = await render(project);
         environment={environment}
         builtWith={builtWith}
         evidence={evidence}
+        role={role}
+        status={status}
         repoUrl={repoUrl}
       />
     </div>

@@ -30,17 +30,17 @@ const nextSteps = [
   {
     label: 'Projects',
     href: '/projects',
-    text: 'Case studies with the setup, the test, and the observed result.',
+    text: 'How I built each lab, what I tested, and what the evidence does and doesn’t show.',
   },
   {
     label: 'Shelf',
     href: '/shelf',
-    text: 'Podcasts, videos, and books on security engineering and AI agents.',
+    text: 'Security podcasts I listen to.',
   },
   {
-    label: 'Work with me',
-    href: '/work-with-me',
-    text: 'Scoped reviews and testing for technical teams.',
+    label: 'Contact',
+    href: '/contact',
+    text: 'Summer 2027 internships, and how to reach me.',
   },
 ];
 
@@ -56,7 +56,7 @@ const profiles = [
 
 <BaseLayout
   title="About | Jonathan Litardo"
-  description="Jonathan Litardo is a cybersecurity engineer focused on cloud security architecture, AI and agentic security, IAM permission testing, and detection engineering."
+  description="Jonathan Litardo is a cybersecurity student focused on cloud security architecture, AI and agentic security, IAM permission testing, and detection engineering."
 >
   <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20">
     <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">About</h1>
@@ -74,18 +74,21 @@ const profiles = [
       }
       <div class="min-w-0 max-w-2xl space-y-4 text-ink-secondary sm:flex-1">
         <p class="text-ink md:text-lg md:leading-[1.65]">
-          I’m Jonathan Litardo, a cybersecurity engineer focused on cloud security architecture, AI
+          I’m Jonathan Litardo, a cybersecurity student focused on cloud security architecture, AI
           and agentic security, IAM permission testing, and detection engineering.
         </p>
         <p>
           Most of my work comes back to one question: what can this identity actually do? I map the
-          permissions, then test them with calls that should succeed and calls that should fail.
+          permissions, then check them against cases that should be allowed and cases that should be
+          denied. So far that has been in labs and the IAM Policy Simulator.
         </p>
         <p>
-          Recent course and lab projects include an IAM guardrail that stops AI coding agents from
-          calling AWS with admin credentials, a three-tier AWS network built in Terraform, and a
-          Security Onion investigation that followed an intrusion from the first launcher to data
-          exfiltration. The details are in <a href="/resume" class="text-link">my resume</a>.
+          Recent course and lab projects include a <a
+            href="/projects/defense-in-depth-lab"
+            class="text-link">six-zone network lab</a
+          > built by a team of three, a three-tier AWS network in Terraform, and an IAM guardrail that
+          denies AWS calls made through AWS-managed MCP servers, checked in the IAM Policy Simulator.
+          There is more in <a href="/resume" class="text-link">my resume</a>.
         </p>
         <p>
           I’m completing a B.S. in Cybersecurity at Brigham Young University–Idaho, expected

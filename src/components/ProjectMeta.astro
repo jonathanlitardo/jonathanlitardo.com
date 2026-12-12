@@ -3,16 +3,20 @@ interface Props {
   environment: string;
   builtWith: string[];
   evidence: string;
+  role?: string;
+  status?: string;
   repoUrl?: string;
 }
 
-const { environment, builtWith, evidence, repoUrl } = Astro.props;
+const { environment, builtWith, evidence, role, status, repoUrl } = Astro.props;
 
 const items = [
   { label: 'Environment', value: environment },
   { label: 'Built with', value: builtWith.join(', ') },
   { label: 'Evidence', value: evidence },
-];
+  { label: 'Role', value: role },
+  { label: 'Status', value: status },
+].filter(({ value }) => value);
 ---
 
 <div role="group" aria-label="Project at a glance" class="border-y border-line py-5">

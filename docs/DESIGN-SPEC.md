@@ -2,6 +2,7 @@
 
 ## Identity & Positioning
 - **Name:** Jonathan Litardo
+- **Public title:** Cybersecurity student (matches the resume)
 - **Focus:** Cloud Security Architecture, AI & Agentic Security, IAM Permission Testing, Detection Engineering
 - **Public Contact Email:** `contact@jonathanlitardo.com` (never hardcode personal Gmail or `jonathan@` on public pages)
 - **Links:**
@@ -43,8 +44,8 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 | | Border | `#FECACA` | `#FCA5A5` at 35% |
 
 - **Contrast:** every text, accent, and pill pairing above meets WCAG AA (≥ 4.5:1) in both themes. The lowest is 5.65:1 (dark `muted` on `tint`). Recheck the ratios whenever a value changes.
-- **Primary button** (`.btn-primary`: `Download PDF` on `/resume`, the email address on `/work-with-me`): `page` text on `accent`, `accent-hover` on hover. The lowest pairing is 6.19:1 (light).
-- **Secondary button** (`.btn-secondary`: `Open in new tab` on `/resume`, LinkedIn on `/work-with-me`): `ink` text with a `1px` `line` border and no fill; text turns `accent` on hover. The lowest pairing is 6.19:1 (light, hover).
+- **Primary button** (`.btn-primary`: `Download PDF` on `/resume`, the email address on `/contact`): `page` text on `accent`, `accent-hover` on hover. The lowest pairing is 6.19:1 (light).
+- **Secondary button** (`.btn-secondary`: `Open in new tab` on `/resume`, LinkedIn and GitHub on `/contact`): `ink` text with a `1px` `line` border and no fill; text turns `accent` on hover. The lowest pairing is 6.19:1 (light, hover).
 - **Print:** always the light values, even when the visitor is in dark mode, with two changes: `page` is `#FFFFFF` and `line` is `#94A3B8`, so hairlines stay crisp on paper. The lowest text pairing is 6.39:1 (`muted`). The header and footer are hidden.
 - **Theme selection:**
   - Light is the default. A visitor whose OS prefers dark gets dark until they choose a theme with the header toggle; that choice is stored in `localStorage` (`theme`: `light` or `dark`) and wins from then on.
@@ -58,7 +59,7 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 ## Navigation & Footer
 - **Header** (clean single row on desktop, `1px` bottom border):
   - Left: `Jonathan Litardo` → `/`
-  - Right: `Projects` · `Writing` · `Resume` · `About` · `Work with me` · theme toggle (sun/moon icon, ≥44px tap target, `aria-label` names the action: `Switch to dark mode` / `Switch to light mode`; no `aria-pressed`)
+  - Right: `Projects` · `Writing` · `Resume` · `About` · `Contact` · theme toggle (sun/moon icon, ≥44px tap target, `aria-label` names the action: `Switch to dark mode` / `Switch to light mode`; no `aria-pressed`)
   - Mobile: name on the left; theme toggle, then `Menu`, on the right
 - **Footer** (`1px` top border, compact row that wraps cleanly on mobile):
   - `Home` · `Shelf` · `GitHub` · `LinkedIn` · `YouTube` · `contact@jonathanlitardo.com`
@@ -66,13 +67,14 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 ## Routes & Page Structure
 1. **`/` (Home):**
    - Crisp positioning statement + text link `Explore my projects →`
-   - Featured Project section (e.g., Acme Agent Identity Lab) paired with compact monospace `AuditExcerpt` table (`Event`, `Operation`, `Decision: ALLOW/DENY`)
-   - Latest 3 entries from `/writing` (`WRITE-UP` / `BLOG` tag + date)
+   - Featured Project section (the newest `featured` project), with a compact monospace `AuditExcerpt` table (`Event`, `Operation`, `Decision: ALLOW/DENY`) only when the project has real log rows
+   - Latest 3 entries from `/writing` (`WRITE-UP` / `BLOG` tag + date). Hidden while nothing is published
 2. **`/projects` & `/projects/[slug]`:**
-   - Index with `Project at a glance` metadata (`Environment`, `Built with`, `Evidence`)
-   - Case study layout: `The setup`, `The test`, `Observed result`, plus repository link
+   - Index with `Project at a glance` metadata (`Environment`, `Built with`, `Evidence`, and optional `Role` and `Status`). Team projects must set `role`
+   - Case study layout: `Executive brief` (context, decisions, and tradeoffs), then `Technical deep dive` (`The setup`, `The test`, `Observed result`, `What the evidence doesn’t show`), plus repository link
+   - Publish only work that was built and has evidence. Anything else stays `draft: true`
 3. **`/writing` & `/writing/[slug]`:**
-   - Unified collection tagged `WRITE-UP` or `BLOG`, showing date and reading time
+   - Unified collection tagged `WRITE-UP` or `BLOG`, showing date and reading time. While nothing is published, the index shows a short note that links to `/projects`
    - When frontmatter includes `relatedProject`, render a `FROM THE LAB` cross-link card pointing to `/projects/[relatedProject]`
 4. **`/resume`:**
    - Shows one sanitized PDF, `public/Jonathan_Litardo_Resume.pdf`, compiled in the private `resume` repository and copied here by hand (see ADR-001, decision 6)
@@ -81,15 +83,14 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
    - If the preview is missing at build time, a `surface` card with the same two buttons replaces it
    - If the PDF is missing at build time, a short note replaces the buttons and iframe
 5. **`/shelf`:**
-   - Minimal curated list of `Podcasts`, `Videos`, and `Books` loaded from `src/content/shelf.yaml` (title, creator/host, link, concise takeaway)
+   - Minimal curated list of `Podcasts`, `Videos`, and `Books` loaded from `src/content/shelf.yaml` (title, creator/host, link, concise takeaway). A category with no entries is hidden
 6. **`/about`:**
    - Heading, then the bio with `/headshot.webp`: centered above the text on phones (`224px`), vertically centered to its right from `sm:` (`288px`, then `340px` from `md:`). The image is left out if the file is missing at build time
    - One question for each focus area
-   - Links to `/projects`, `/shelf`, and `/work-with-me`, then the five profile links listed above
-7. **`/work-with-me`:**
-   - Two scoped collaboration briefs (IAM access mapping; AI agent permission boundary testing & cloud hardening)
-   - Each brief says who it is for, what it covers, and what the client gets. The briefs come from one array in the page, so a productized sprint can be added later as another entry
-   - Direct outreach buttons (`contact@jonathanlitardo.com` and LinkedIn)
+   - Links to `/projects`, `/shelf`, and `/contact`, then the five profile links listed above
+7. **`/contact`:**
+   - One line on Summer 2027 internships, links to `/resume` and `/projects`, then buttons for `contact@jonathanlitardo.com`, LinkedIn, and GitHub
+   - No form: the site has no backend
 8. **`/404.html`:**
    - Short message with links to `/`, `/projects`, and `/writing`. Cloudflare Pages serves it with a real HTTP 404 for unknown URLs
 

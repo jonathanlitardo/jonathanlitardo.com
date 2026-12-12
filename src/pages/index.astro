@@ -14,19 +14,19 @@ const latestWriting = (await getPublishedWriting()).slice(0, 3);
 
 <BaseLayout
   title="Jonathan Litardo | Cloud and AI agent security"
-  description="Jonathan Litardo is a cybersecurity engineer working on cloud security architecture, AI and agentic security, and IAM permission testing."
+  description="Jonathan Litardo is a cybersecurity student working on cloud security architecture, AI and agentic security, and IAM permission testing."
 >
   <div class="mx-auto max-w-4xl px-5 sm:px-8">
     <section class="py-16 md:py-28">
       <h1
         class="max-w-3xl text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl md:leading-[1.15]"
       >
-        I design cloud security architecture and test what AI agents are actually allowed to do.
+        I design cloud security architecture, IAM guardrails for AI agents, and defense-in-depth labs.
       </h1>
       <p class="mt-6 max-w-2xl text-ink-secondary md:text-lg md:leading-[1.65]">
-        I’m Jonathan Litardo, a cybersecurity engineer working on cloud security architecture, AI and
-        agentic security, and IAM permission testing. For each project I publish the setup, the test,
-        and the observed result.
+        I’m Jonathan Litardo, a cybersecurity student working on cloud security architecture, AI and
+        agentic security, and IAM permission testing. For each project, I write up how I built it,
+        what I tested, and what the evidence does and doesn’t show.
       </p>
       <p class="mt-6">
         <a href="/projects" class="text-link inline-block py-2.5">
@@ -59,30 +59,32 @@ const latestWriting = (await getPublishedWriting()).slice(0, 3);
       )
     }
 
-    <section aria-labelledby="latest-writing" class="border-t border-line py-14 md:py-20">
-      <h2 id="latest-writing" class="text-2xl font-semibold leading-snug tracking-tight">
-        Latest writing
-      </h2>
-      <ul class="mt-6 divide-y divide-line">
-        {
-          latestWriting.map(({ id, data }) => (
-            <li class="py-6 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
-              <WritingMeta type={data.type} date={data.date} class="md:flex-col" />
-              <div class="mt-1 md:mt-0">
-                <h3 class="text-lg font-medium leading-7">
-                  <a
-                    href={`/writing/${id}`}
-                    class="hover:text-accent hover:underline hover:underline-offset-4"
-                  >
-                    {data.title}
-                  </a>
-                </h3>
-                <p class="mt-1 text-ink-secondary">{data.summary}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+    {
+      latestWriting.length > 0 && (
+        <section aria-labelledby="latest-writing" class="border-t border-line py-14 md:py-20">
+          <h2 id="latest-writing" class="text-2xl font-semibold leading-snug tracking-tight">
+            Latest writing
+          </h2>
+          <ul class="mt-6 divide-y divide-line">
+            {latestWriting.map(({ id, data }) => (
+              <li class="py-6 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
+                <WritingMeta type={data.type} date={data.date} class="md:flex-col" />
+                <div class="mt-1 md:mt-0">
+                  <h3 class="text-lg font-medium leading-7">
+                    <a
+                      href={`/writing/${id}`}
+                      class="hover:text-accent hover:underline hover:underline-offset-4"
+                    >
+                      {data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-1 text-ink-secondary">{data.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>

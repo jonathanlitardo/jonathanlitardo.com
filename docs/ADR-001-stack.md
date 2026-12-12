@@ -1,4 +1,4 @@
-# ADR-001: Static Portfolio, Publication & Advisory Architecture
+# ADR-001: Static Portfolio & Publication Architecture
 
 - **Status:** Accepted
 - **Date:** 2026-12-11
@@ -13,7 +13,6 @@ We need a long-term personal engineering site at `jonathanlitardo.com` supportin
 - Presenting resume, portfolio, and curated media aligned with industry security frameworks and standards in a simple, clean, and professional way
 - A resume page that shows one sanitized PDF, with a one-click download button
 - A curated media shelf (podcasts, videos, books)
-- Future expansion into advisory and consulting sprints without a site rewrite
 - Minimal operational overhead ($0 hosting, near-zero runtime attack surface) with a fast, lightweight static build
 
 ## Decisions

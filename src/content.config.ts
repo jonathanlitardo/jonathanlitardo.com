@@ -9,6 +9,9 @@ const projects = defineCollection({
     summary: z.string(),
     date: z.coerce.date(),
     featured: z.boolean().default(false),
+    status: z.enum(['In progress', 'Complete', 'Archived']).optional(),
+    // Who did what, so team work is never read as solo work.
+    role: z.string().optional(),
     environment: z.string(),
     builtWith: z.array(z.string()),
     evidence: z.string(),

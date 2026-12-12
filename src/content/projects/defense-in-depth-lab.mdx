@@ -1,0 +1,61 @@
+---
+title: Defense-in-Depth Enterprise Security Lab
+summary: A six-zone lab network with two vendors’ firewalls, MFA, a SIEM, and a workflow that turns an alert into a firewall block-group entry. Built by a team of three.
+date: 2026-07-15
+featured: true
+status: Archived
+role: Team of 3. I led firewall policy, SIEM, and response automation
+environment: University Proxmox lab for a BYU–Idaho capstone, since decommissioned
+builtWith:
+  - Palo Alto PA-440
+  - FortiGate 61F
+  - Splunk
+  - n8n
+  - Duo MFA
+  - Apache Guacamole
+evidence: Configs, workflow export, and 32 redacted screenshots in the repository
+repoUrl: https://github.com/jonathanlitardo/cyber470-defense-in-depth
+---
+
+## Executive brief
+
+The lab models a common problem: an organization has to put some services on the internet without exposing its identity systems and logs. Three decisions shaped the design.
+
+- **Two firewall vendors in two tiers.** An attacker who takes over a public-facing server still faces a second firewall with a different rule base. The cost is two rule sets to maintain.
+- **Block on detection, not on reputation.** The response workflow blocks any source that triggered a detection, unless it is one of 11 allowlisted infrastructure addresses. Threat intelligence is recorded but does not decide. This keeps the logic simple and accepts more false positives.
+- **A narrow account for the automation.** The workflow calls the firewall with an API-only admin under a custom role, not a superuser.
+
+I led the Palo Alto policy and VPN, Splunk and its log sources, the response workflow, and the Guacamole and Duo integration. My teammates led HAProxy, Security Onion, and the Duo proxy install.
+
+## Technical deep dive
+
+### The setup
+
+- **Network:** Six zones. A Palo Alto PA-440 guards the perimeter, and a FortiGate 61F separates the identity and logging zones from everything above them.
+- **Access:** A GlobalProtect VPN and an Apache Guacamole gateway, both using Duo MFA over RADIUS.
+- **Detection:** Splunk collects from five sources: both firewalls, two Windows web servers, and a Zeek sensor.
+- **Response:** An n8n workflow extracts the source IP from an alert, adds GeoIP and AbuseIPDB context, checks the allowlist, and registers the IP in a Palo Alto dynamic address group. A deny rule references that group, so a new entry needs no configuration commit.
+
+### The test
+
+I sent the workflow a simulated Splunk alert, then checked the firewall for the new entry. Separately, I logged in to the Guacamole gateway through Duo, and opened internal addresses in a browser from a VPN client.
+
+### Observed result
+
+| Check | What the evidence shows |
+|---|---|
+| Workflow run | Seven of the eight nodes executed, ending with the block step. The eighth handles allowlisted addresses, and this run did not take that branch. |
+| Firewall entry | The Palo Alto API returned `status="success"`. The block group was empty before testing and held two test IPs afterward. |
+| Gateway access | After a Duo push, my account saw four published sessions. |
+| VPN reach | The DMZ load balancer loaded over HTTP. Active Directory and the FortiGate timed out. |
+| Log volume | 118,071 firewall, 4,681 Windows, and 22 Security Onion events in 24 hours. |
+
+### What the evidence doesn’t show
+
+- **A live trigger.** The alert was simulated. The Splunk trigger was designed but never captured end to end.
+- **Dropped traffic.** The test IPs joined the block group. I have no capture of the firewall dropping traffic from them.
+- **The allowlist at work.** The logic is in the workflow, but no captured run took that branch.
+- **Isolation of the Palo Alto management interface.** The VPN checks used HTTP in a browser, and none of them proves it.
+- **Speed.** Response time was not measured.
+
+After the course I reviewed the workflow and found four weaknesses, starting with a webhook that accepts unauthenticated requests. None of them is fixed in the archived version. The repository lists each one with its fix.

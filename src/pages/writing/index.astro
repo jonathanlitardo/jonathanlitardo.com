@@ -8,39 +8,51 @@ const entries = await getPublishedWriting();
 
 <BaseLayout
   title="Writing | Jonathan Litardo"
-  description="Write-ups and blog posts on AI agent security, cloud security, and IAM permission testing."
+  description="Security engineering write-ups and notes by Jonathan Litardo."
 >
   <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20">
     <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Writing</h1>
-    <p class="mt-4 max-w-2xl text-ink-secondary">
-      Write-ups walk through a test or a method step by step. Blog posts are shorter and argue one
-      point.
-    </p>
+    {
+      entries.length > 0 ? (
+        <>
+          <p class="mt-4 max-w-2xl text-ink-secondary">
+            Write-ups walk through a test or a method step by step. Blog posts are shorter and argue
+            one point.
+          </p>
 
-    <ul class="mt-10 divide-y divide-line border-t border-line md:mt-14">
-      {
-        entries.map(({ id, body, data }) => (
-          <li class="py-8 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
-            <WritingMeta
-              type={data.type}
-              date={data.date}
-              minutes={readingMinutes(body)}
-              class="md:flex-col"
-            />
-            <div class="mt-1 md:mt-0">
-              <h2 class="text-xl font-semibold leading-7 tracking-tight">
-                <a
-                  href={`/writing/${id}`}
-                  class="hover:text-accent hover:underline hover:underline-offset-4"
-                >
-                  {data.title}
-                </a>
-              </h2>
-              <p class="mt-2 text-ink-secondary">{data.summary}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+          <ul class="mt-10 divide-y divide-line border-t border-line md:mt-14">
+            {entries.map(({ id, body, data }) => (
+              <li class="py-8 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
+                <WritingMeta
+                  type={data.type}
+                  date={data.date}
+                  minutes={readingMinutes(body)}
+                  class="md:flex-col"
+                />
+                <div class="mt-1 md:mt-0">
+                  <h2 class="text-xl font-semibold leading-7 tracking-tight">
+                    <a
+                      href={`/writing/${id}`}
+                      class="hover:text-accent hover:underline hover:underline-offset-4"
+                    >
+                      {data.title}
+                    </a>
+                  </h2>
+                  <p class="mt-2 text-ink-secondary">{data.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class="mt-4 max-w-2xl text-ink-secondary">
+          Write-ups are in progress. Until the first one is ready, see{' '}
+          <a href="/projects" class="text-link">
+            my projects
+          </a>
+          .
+        </p>
+      )
+    }
   </div>
 </BaseLayout>

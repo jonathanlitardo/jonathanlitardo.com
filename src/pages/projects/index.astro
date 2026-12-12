@@ -10,12 +10,12 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 
 <BaseLayout
   title="Projects | Jonathan Litardo"
-  description="Case studies in cloud security, AI agent security, and IAM permission testing. Each one covers the setup, the test, and the observed result."
+  description="Security lab case studies by Jonathan Litardo: how I built each one, what I tested, and what the evidence does and doesn’t show."
 >
   <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20">
     <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Projects</h1>
     <p class="mt-4 max-w-2xl text-ink-secondary">
-      Each case study covers the setup, the test, and the observed result.
+      How I built each lab, what I tested, and what the evidence does and doesn’t show.
     </p>
 
     <ul class="mt-12 space-y-16 md:mt-16 md:space-y-20">
@@ -29,6 +29,8 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
                 environment={data.environment}
                 builtWith={data.builtWith}
                 evidence={data.evidence}
+                role={data.role}
+                status={data.status}
               />
             </div>
             <p class="mt-3">

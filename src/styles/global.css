@@ -7,59 +7,124 @@
 
 @plugin "@tailwindcss/typography";
 
+/* Dark when the toggle or OS preference says so (theme.js sets data-theme), or, with
+   JavaScript off, when the OS prefers dark. */
+@custom-variant dark {
+  &:where(html[data-theme="dark"], html[data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Tokens mirror docs/DESIGN-SPEC.md. Change them there first. */
+:root {
+  color-scheme: light;
+
+  --page: #fafaf7;
+  --surface: #ffffff;
+  --tint: #f1f4f8;
+  --line: #dce3ec;
+
+  --ink: #0b1730;
+  --ink-secondary: #334155;
+  --muted: #526075;
+
+  --accent: #2457c5;
+  --accent-hover: #1b439e;
+
+  --evidence: #ffffff;
+  --evidence-header: #f1f4f8;
+  --evidence-line: #dce3ec;
+
+  --allow: #065f46;
+  --allow-bg: #ecfdf5;
+  --allow-line: #a7f3d0;
+  --deny: #991b1b;
+  --deny-bg: #fef2f2;
+  --deny-line: #fecaca;
+
+  @variant dark {
+    color-scheme: dark;
+
+    --page: #0b1730;
+    --surface: #112040;
+    --tint: #16284f;
+    --line: #22365e;
+
+    --ink: #f3f6fa;
+    --ink-secondary: #cbd5e1;
+    --muted: #94a3b8;
+
+    --accent: #7cb2ff;
+    --accent-hover: #a8ccff;
+
+    --evidence: #071024;
+    --evidence-header: #0d1b38;
+    --evidence-line: #22365e;
+
+    --allow: #6ee7b7;
+    --allow-bg: rgb(110 231 183 / 0.12);
+    --allow-line: rgb(110 231 183 / 0.35);
+    --deny: #fca5a5;
+    --deny-bg: rgb(252 165 165 / 0.12);
+    --deny-line: rgb(252 165 165 / 0.35);
+  }
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-base: 1rem;
   --text-base--line-height: 1.65;
+}
 
-  --color-page: #fafafa;
-  --color-surface: #ffffff;
-  --color-tint: #f3f4f6;
-  --color-line: #e5e7eb;
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
 
-  --color-ink: #111827;
-  --color-ink-secondary: #4b5563;
-  /* Use on page and surface only: on tint it falls below 4.5:1 contrast. */
-  --color-muted: #6b7280;
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-muted: var(--muted);
 
-  --color-accent: #0f766e;
-  --color-accent-hover: #115e59;
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
 
-  --color-allow: #065f46;
-  --color-allow-bg: #ecfdf5;
-  --color-allow-line: #a7f3d0;
-  --color-deny: #991b1b;
-  --color-deny-bg: #fef2f2;
-  --color-deny-line: #fecaca;
+  --color-evidence: var(--evidence);
+  --color-evidence-header: var(--evidence-header);
+  --color-evidence-line: var(--evidence-line);
 }
 
 @layer base {
   html {
-    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-page);
-    color: var(--color-ink);
+    background-color: var(--page);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .text-link {
-    color: var(--color-accent);
+    color: var(--accent);
     font-weight: 500;
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
@@ -67,7 +132,7 @@
   }
 
   .text-link:hover {
-    color: var(--color-accent-hover);
+    color: var(--accent-hover);
     text-decoration-thickness: 2px;
   }
 
@@ -82,15 +147,22 @@
     line-height: 1.25rem;
   }
 
+  /* For evidence surfaces only. */
   .pill-allow {
-    color: var(--color-allow);
-    background-color: var(--color-allow-bg);
-    border-color: var(--color-allow-line);
+    color: var(--allow);
+    background-color: var(--allow-bg);
+    border-color: var(--allow-line);
   }
 
   .pill-deny {
-    color: var(--color-deny);
-    background-color: var(--color-deny-bg);
-    border-color: var(--color-deny-line);
+    color: var(--deny);
+    background-color: var(--deny-bg);
+    border-color: var(--deny-line);
   }
+}
+
+/* Without JavaScript the toggle cannot work, so hide it. Kept outside the layers so it
+   beats the button's display utility. */
+html:not([data-theme]) [data-theme-toggle] {
+  display: none;
 }

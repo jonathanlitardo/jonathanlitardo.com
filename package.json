@@ -9,8 +9,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "build:resume": "typst compile resume/resume.typ public/resume.pdf"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
@@ -20,8 +19,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
-    "tailwindcss": "^4.3.5",
-    "yaml": "^2.9.1"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

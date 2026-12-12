@@ -43,6 +43,9 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 | | Border | `#FECACA` | `#FCA5A5` at 35% |
 
 - **Contrast:** every text, accent, and pill pairing above meets WCAG AA (≥ 4.5:1) in both themes. The lowest is 5.65:1 (dark `muted` on `tint`). Recheck the ratios whenever a value changes.
+- **Primary button** (`Download PDF` on `/resume`): `page` text on `accent`, `accent-hover` on hover. The lowest pairing is 6.19:1 (light).
+- **Secondary button** (`Open in new tab` on `/resume`): `ink` text with a `1px` `line` border and no fill; text turns `accent` on hover. The lowest pairing is 6.19:1 (light, hover).
+- **Print:** always the light values, even when the visitor is in dark mode, with two changes: `page` is `#FFFFFF` and `line` is `#94A3B8`, so hairlines stay crisp on paper. The lowest text pairing is 6.39:1 (`muted`). The header and footer are hidden.
 - **Theme selection:**
   - Light is the default. A visitor whose OS prefers dark gets dark until they choose a theme with the header toggle; that choice is stored in `localStorage` (`theme`: `light` or `dark`) and wins from then on.
   - `public/theme.js` sets `data-theme` in `<head>` before first paint, so the wrong theme never flashes.
@@ -50,7 +53,7 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 - **Typography (Self-Hosted via `@fontsource`):**
   - Sans: `Inter` for headings and body prose
   - Mono: `JetBrains Mono` strictly for audit tables, event IDs, `ALLOW`/`DENY` pills, dates, tags, and code blocks
-- **Layout Widths:** `max-w-3xl` (`768px`) for reading/article pages; `max-w-4xl` (`896px`) for index & home grids.
+- **Layout Widths:** `max-w-3xl` (`768px`) for reading/article pages; `max-w-4xl` (`896px`) for index & home grids and `/resume`.
 
 ## Navigation & Footer
 - **Header** (clean single row on desktop, `1px` bottom border):
@@ -72,8 +75,10 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
    - Unified collection tagged `WRITE-UP` or `BLOG`, showing date and reading time
    - When frontmatter includes `relatedProject`, render a `FROM THE LAB` cross-link card pointing to `/projects/[relatedProject]`
 4. **`/resume`:**
-   - Rendered directly from sanitized `resume/resume.yaml`
-   - Prominent `Download PDF` link pointing to `/resume.pdf` + `@media print` styling
+   - Shows one sanitized PDF, `public/Jonathan_Litardo_Resume.pdf`, compiled in the private `resume` repository and copied here by hand (see ADR-001, decision 6)
+   - Desktop (`md:`): heading, one-line subtitle, `Download PDF` and `Open in new tab` buttons, then the PDF in a bordered `<iframe>`
+   - Mobile: no iframe, because phones crop or block embedded PDFs. A `surface` card offers `Open full-screen PDF` and `Download PDF`
+   - If the PDF is missing at build time, a short note replaces the buttons and iframe
 5. **`/shelf`:**
    - Minimal curated list of `Podcasts`, `Videos`, and `Books` loaded from `src/content/shelf.yaml` (title, creator/host, link, concise takeaway)
 6. **`/about`:**

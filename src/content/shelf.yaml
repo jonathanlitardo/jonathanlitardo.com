@@ -1,0 +1,51 @@
+# STARTER ENTRIES: replace these with your own picks before launch. They are real works
+# with checked links, but nobody has recommended them. The takeaways only describe what
+# each work covers, so rewrite them in your own words.
+#
+# Each key is a unique ID. `category` is podcast, video, or book, and `url` must be https.
+# Entries are sorted by title on the page, so their order here does not matter.
+
+# Podcasts
+risky-business:
+  title: 'Risky Business'
+  creator: 'Patrick Gray and James Wilson'
+  category: 'podcast'
+  url: 'https://risky.biz/'
+  takeaway: 'News and commentary for cybersecurity and intelligence professionals.'
+
+cloud-security-podcast-by-google:
+  title: 'Cloud Security Podcast by Google'
+  creator: 'Anton Chuvakin and Timothy Peacock'
+  category: 'podcast'
+  url: 'https://cloud.withgoogle.com/cloudsecurity/podcast/'
+  takeaway: 'Interviews on cloud security, including SOC and SIEM work, supply chain security, and AI governance.'
+
+# Videos
+billion-requests:
+  title: 'A day in the life of a billion requests'
+  creator: 'Eric Brandwine, AWS re:Invent 2022'
+  category: 'video'
+  url: 'https://www.youtube.com/watch?v=tPr1AgGkvc4'
+  takeaway: 'How AWS authenticates API requests, and how Signature Version 4 came to work the way it does.'
+
+agentic-probllms:
+  title: 'Agentic ProbLLMs: Exploiting AI Computer-Use and Coding Agents'
+  creator: 'Johann Rehberger, 39C3'
+  category: 'video'
+  url: 'https://media.ccc.de/v/39c3-agentic-probllms-exploiting-ai-computer-use-and-coding-agents'
+  takeaway: 'End-to-end prompt injection exploits against computer-use and coding agents.'
+
+# Books
+building-secure-and-reliable-systems:
+  title: 'Building Secure & Reliable Systems'
+  creator: 'Heather Adkins, Betsy Beyer, Paul Blankinship, Ana Oprea, Piotr Lewandowski, and Adam Stubblefield'
+  category: 'book'
+  url: 'https://sre.google/books/building-secure-reliable-systems/'
+  takeaway: 'Practices from Google for designing systems that are secure, reliable, and able to scale.'
+
+security-engineering:
+  title: 'Security Engineering, Third Edition'
+  creator: 'Ross Anderson'
+  category: 'book'
+  url: 'https://www.cl.cam.ac.uk/~rja14/book.html'
+  takeaway: 'Covers protocols, cryptography, access control, distributed systems, and economics, with chapters free to download.'

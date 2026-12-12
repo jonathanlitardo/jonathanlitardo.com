@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Collections have no guaranteed order, so sort by title.
+const entries = (await getCollection('shelf')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, 'en'),
+);
+
+const groups = [
+  { id: 'podcasts', heading: 'Podcasts', category: 'podcast' },
+  { id: 'videos', heading: 'Videos', category: 'video' },
+  { id: 'books', heading: 'Books', category: 'book' },
+]
+  .map((group) => ({
+    ...group,
+    items: entries.filter(({ data }) => data.category === group.category),
+  }))
+  .filter(({ items }) => items.length > 0);
+---
+
+<BaseLayout
+  title="Shelf | Jonathan Litardo"
+  description="Podcasts, videos, and books on security engineering, cloud security, and AI agent security."
+>
+  <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20 print:max-w-none print:p-0">
+    <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Shelf</h1>
+    <p class="mt-4 max-w-2xl text-ink-secondary">
+      Podcasts, videos, and books on security engineering, cloud security, and AI agents.
+    </p>
+
+    <div class="mt-10 space-y-12 md:mt-14 md:space-y-16">
+      {
+        groups.map(({ id, heading, items }) => (
+          <section
+            aria-labelledby={id}
+            class="border-t border-line pt-8 md:grid md:grid-cols-[11rem_1fr] md:gap-8"
+          >
+            <h2 id={id} class="text-xl font-semibold leading-7 tracking-tight md:py-2">
+              {heading}
+            </h2>
+            <ul class="mt-4 space-y-6 md:mt-0">
+              {items.map(({ data }) => (
+                <li class="min-w-0">
+                  <h3 class="text-lg font-medium leading-7">
+                    <a
+                      href={data.url}
+                      rel="noopener noreferrer"
+                      class="text-link inline-flex min-h-11 items-center py-2 wrap-anywhere"
+                    >
+                      {data.title}
+                    </a>
+                  </h3>
+                  <p class="text-sm text-muted">{data.creator}</p>
+                  <p class="mt-2 max-w-2xl text-ink-secondary">{data.takeaway}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

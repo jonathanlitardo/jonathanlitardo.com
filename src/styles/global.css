@@ -8,13 +8,16 @@
 @plugin "@tailwindcss/typography";
 
 /* Dark when the toggle or OS preference says so (theme.js sets data-theme), or, with
-   JavaScript off, when the OS prefers dark. */
+   JavaScript off, when the OS prefers dark. Screen only, so print always gets the light
+   tokens. */
 @custom-variant dark {
-  &:where(html[data-theme="dark"], html[data-theme="dark"] *) {
-    @slot;
+  @media screen {
+    &:where(html[data-theme="dark"], html[data-theme="dark"] *) {
+      @slot;
+    }
   }
 
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
       @slot;
     }
@@ -250,4 +253,38 @@
    beats the button's display utility. */
 html:not([data-theme]) [data-theme-toggle] {
   display: none;
+}
+
+/* Print. Kept outside the layers so these rules beat the utilities. The dark variant is
+   screen only, so the light tokens already apply here. */
+@page {
+  margin: 0.75in;
+}
+
+@media print {
+  :root {
+    /* theme.js sets color-scheme inline. */
+    color-scheme: light !important;
+    font-size: 10.5pt;
+
+    --page: #ffffff;
+    --line: #94a3b8;
+  }
+
+  /* A full-height flex column can add a blank last page. */
+  body {
+    display: block;
+    min-height: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    break-inside: avoid;
+  }
 }

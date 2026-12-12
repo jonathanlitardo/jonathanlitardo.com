@@ -1,0 +1,80 @@
+---
+import { existsSync } from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The PDF is compiled in the private resume repo and copied to public/ by hand.
+const fileName = 'Jonathan_Litardo_Resume.pdf';
+const href = `/${fileName}`;
+
+// npm scripts run from the project root.
+const hasPdf = existsSync(`public/${fileName}`);
+
+const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-md px-5 font-medium';
+const primaryClass = `${buttonClass} bg-accent text-page hover:bg-accent-hover`;
+const secondaryClass = `${buttonClass} border border-line text-ink hover:text-accent`;
+---
+
+<BaseLayout
+  title="Resume | Jonathan Litardo"
+  description="Resume of Jonathan Litardo: education, certifications, technical skills, projects, and experience."
+>
+  <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20">
+    <div class="items-end justify-between gap-8 md:flex">
+      <div>
+        <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Resume</h1>
+        <p class="mt-4 text-ink-secondary">
+          Education, certifications, skills, projects, and experience in one PDF.
+        </p>
+      </div>
+      {
+        hasPdf && (
+          <div class="hidden shrink-0 gap-3 md:flex">
+            <a href={href} download={fileName} class={primaryClass}>
+              Download PDF
+            </a>
+            <a href={href} target="_blank" rel="noopener noreferrer" class={secondaryClass}>
+              Open in new tab
+            </a>
+          </div>
+        )
+      }
+    </div>
+
+    {
+      hasPdf ? (
+        <>
+          {/* Framing works only because public/_headers allows it for this one file. */}
+          <div class="mt-10 hidden overflow-hidden rounded-md border border-line bg-surface md:block">
+            {/* Lazy, so phones do not download a PDF that stays hidden. */}
+            <iframe
+              src={`${href}#view=FitH`}
+              title="Jonathan Litardo — Resume"
+              loading="lazy"
+              class="h-[80vh] min-h-[760px] w-full"
+            />
+          </div>
+
+          <div class="mt-8 rounded-md border border-line bg-surface p-5 md:hidden">
+            <p class="text-ink-secondary">The resume opens in your phone’s PDF viewer.</p>
+            <div class="mt-4 flex flex-col gap-3">
+              <a href={href} target="_blank" rel="noopener noreferrer" class={primaryClass}>
+                Open full-screen PDF
+              </a>
+              <a href={href} download={fileName} class={secondaryClass}>
+                Download PDF
+              </a>
+            </div>
+          </div>
+        </>
+      ) : (
+        <p class="mt-8 text-muted">
+          The PDF is not available right now. Email{' '}
+          <a href="mailto:contact@jonathanlitardo.com" class="text-link wrap-anywhere">
+            contact@jonathanlitardo.com
+          </a>{' '}
+          for a copy.
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

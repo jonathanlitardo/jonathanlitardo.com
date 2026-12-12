@@ -1,5 +1,5 @@
 import { defineCollection, reference } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
@@ -46,4 +46,15 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { projects, writing };
+const shelf = defineCollection({
+  loader: file('src/content/shelf.yaml'),
+  schema: z.strictObject({
+    title: z.string(),
+    creator: z.string(),
+    category: z.enum(['podcast', 'video', 'book']),
+    url: z.url({ protocol: /^https$/ }),
+    takeaway: z.string(),
+  }),
+});
+
+export const collections = { projects, writing, shelf };

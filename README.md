@@ -1,62 +1,43 @@
-# Jonathan Litardo — Cybersecurity Engineer Portfolio
+# Astro Starter Kit: Minimal
 
-Welcome to my personal **Cybersecurity Engineer Portfolio**, built with **Next.js 14**, **Tailwind CSS v4**, and **Vercel**.  
-This site showcases my work in **AI Security**, **Red Team Operations**, and **Cloud Defense**, along with my projects, technical skills, and contact information.
+```sh
+npm create astro@latest -- --template minimal
+```
 
----
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-## 🚀 Live Demo
+## 🚀 Project Structure
 
-👉 [View Portfolio](https://portfolio-lilac-nu-085jeflv6v.vercel.app/)
+Inside of your Astro project, you'll see the following folders and files:
 
----
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-## 🧩 Tech Stack
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-- **Framework:** [Next.js 14 (App Router)](https://nextjs.org/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Deployment:** [Vercel](https://vercel.com/)
-- **Charts & Visualization:** [Recharts](https://recharts.org/)
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
----
+Any static assets, like images, can be placed in the `public/` directory.
 
-## 🧠 Features
+## 🧞 Commands
 
-- 🏠 **Modern Responsive Design** — optimized for all devices  
-- 🧩 **Dynamic Sections** — Projects, Experience, Skills, and Contact  
-- ⚙️ **TypeScript Support** — for maintainable, type-safe code  
-- 🎨 **Custom UI Components** — clean, minimal, and built with Tailwind  
-- 🔐 **Cybersecurity Focus** — themed for AI, Red Team, and Cloud Security professionals  
-- 🧾 **Metadata + SEO** — optimized titles, descriptions, and OpenGraph tags  
+All commands are run from the root of the project, from a terminal:
 
----
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 📰 Coming Soon: Blog Section
+## 👀 Want to learn more?
 
-A future update will include a **Blog** section for sharing cybersecurity research, write-ups, and insights on AI-driven security trends.  
-The blog will feature:
-- Markdown-based articles
-- Category filters (AI, Red Team, Cloud, etc.)
-- Syntax highlighting for code snippets
-- RSS feed and SEO metadata
-
----
-
-## 🛠️ Getting Started
-
-To run the portfolio locally:
-
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/portfolio.git
-
-# Navigate to project folder
-cd portfolio
-
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

@@ -1,0 +1,37 @@
+name: CI — Build, Typecheck & Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (clean lockfile)
+        run: npm ci
+
+      - name: Audit dependencies (fail on high/critical)
+        run: npm audit --audit-level=high
+
+      - name: Typecheck & build static site
+        run: npm run build
+
+      - name: Verify security headers & security.txt exist in build output
+        run: |
+          test -f dist/_headers
+          test -f dist/.well-known/security.txt

@@ -1,0 +1,4 @@
+Contact: mailto:contact@jonathanlitardo.com
+Preferred-Languages: en, es
+Canonical: https://jonathanlitardo.com/.well-known/security.txt
+Expires: 2027-12-11T00:00:00.000Z

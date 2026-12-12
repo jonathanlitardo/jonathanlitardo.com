@@ -1,6 +1,6 @@
 # jonathanlitardo.com
 
-Personal cybersecurity engineering publication, AI/IAM lab case studies, technical write-ups, and resume, built with **Astro**, **Tailwind CSS v4**, and **MDX**, deployed statically on **Cloudflare Pages**.
+Personal cybersecurity engineering publication, AI/IAM lab case studies, technical write-ups, and resume, built with Astro, Tailwind CSS v4, and MDX, deployed statically on Cloudflare Pages.
 
 ## Architecture & Security Documentation
 - [`docs/ADR-001-stack.md`](docs/ADR-001-stack.md) — Architecture decisions, stack trade-offs, and public/private PII boundary
@@ -15,15 +15,6 @@ Personal cybersecurity engineering publication, AI/IAM lab case studies, technic
 npm ci               # Clean install from lockfile
 npm run dev          # Local dev server
 npm run build        # TypeScript check (astro check) + static build
-```
-
-## Updating the Resume
-The resume is compiled in a separate private repository. Copy the sanitized PDF to `public/Jonathan_Litardo_Resume.pdf`, check its text, links, and metadata for personal data, then commit it.
-
-Refresh the phone preview each time the PDF changes (macOS, needs `cwebp`), keeping it at 1236×1600:
-
-```bash
-qlmanage -t -s 1600 -o /tmp public/Jonathan_Litardo_Resume.pdf && cwebp -q 90 /tmp/Jonathan_Litardo_Resume.pdf.png -o public/resume-preview.webp
 ```
 
 ## Contact

@@ -167,6 +167,14 @@
     color: var(--accent);
   }
 
+  /* Phone resume preview: pan and zoom inside the frame, so the buttons above stay close. */
+  .resume-zoom-frame {
+    max-height: 75dvh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+
   .pill {
     display: inline-block;
     border: 1px solid;
@@ -303,6 +311,16 @@ html:not([data-theme]) [data-theme-toggle] {
   body {
     display: block;
     min-height: 0;
+  }
+
+  /* Paper cannot scroll, so show the whole preview. */
+  .resume-zoom-frame {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .resume-zoom-frame img {
+    max-width: 100%;
   }
 
   h1,

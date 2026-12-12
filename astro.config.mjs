@@ -9,7 +9,10 @@ export default defineConfig({
   site: 'https://jonathanlitardo.com',
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // Vite inlines assets under 4 KB as data: URIs, which would turn the small font
+    // subsets into data: fonts that the CSP in public/_headers (font-src 'self') blocks.
+    build: { assetsInlineLimit: 0 }
   },
 
   integrations: [mdx()]

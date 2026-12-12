@@ -1,1 +1,96 @@
 @import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@plugin "@tailwindcss/typography";
+
+/* Tokens mirror docs/DESIGN-SPEC.md. Change them there first. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+
+  --color-page: #fafafa;
+  --color-surface: #ffffff;
+  --color-tint: #f3f4f6;
+  --color-line: #e5e7eb;
+
+  --color-ink: #111827;
+  --color-ink-secondary: #4b5563;
+  /* Use on page and surface only: on tint it falls below 4.5:1 contrast. */
+  --color-muted: #6b7280;
+
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+
+  --color-allow: #065f46;
+  --color-allow-bg: #ecfdf5;
+  --color-allow-line: #a7f3d0;
+  --color-deny: #991b1b;
+  --color-deny-bg: #fef2f2;
+  --color-deny-line: #fecaca;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .text-link {
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .text-link:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .pill {
+    display: inline-block;
+    border: 1px solid;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .pill-allow {
+    color: var(--color-allow);
+    background-color: var(--color-allow-bg);
+    border-color: var(--color-allow-line);
+  }
+
+  .pill-deny {
+    color: var(--color-deny);
+    background-color: var(--color-deny-bg);
+    border-color: var(--color-deny-line);
+  }
+}

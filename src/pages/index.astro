@@ -1,16 +1,129 @@
 ---
+import AuditExcerpt, { type AuditEvent } from '../components/AuditExcerpt.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Illustrative rows. Replace them with real lab output, then update the table's note.
+const auditEvents: AuditEvent[] = [
+  { event: 'ACME-101-01', operation: 'delegation.create scope=invoices:read', decision: 'ALLOW' },
+  { event: 'ACME-101-02', operation: 'invoices.read', decision: 'ALLOW' },
+  { event: 'ACME-101-03', operation: 'invoices.write', decision: 'DENY' },
+  { event: 'ACME-101-04', operation: 'delegation.revoke', decision: 'ALLOW' },
+  { event: 'ACME-101-05', operation: 'invoices.read (after revocation)', decision: 'DENY' },
+];
+
+interface WritingEntry {
+  title: string;
+  type: 'WRITE-UP' | 'BLOG';
+  date: Date;
+  summary: string;
+  href?: string;
+}
+
+// Placeholders. Slice 3 replaces this array with the latest three entries from the
+// writing collection; the markup below only needs this shape. Entries without an
+// href render as plain text, so nothing links to a post that does not exist.
+const latestWriting: WritingEntry[] = [
+  {
+    title: 'Testing delegated agent access after revocation',
+    type: 'WRITE-UP',
+    date: new Date('2026-12-08'),
+    summary: 'How to check that a revoked delegation stops working everywhere it was used.',
+  },
+  {
+    title: 'Why agents need their own identities',
+    type: 'BLOG',
+    date: new Date('2026-11-24'),
+    summary: 'What an audit log loses when an agent acts with a person’s credentials.',
+  },
+  {
+    title: 'Mapping effective IAM permissions before an agent gets them',
+    type: 'WRITE-UP',
+    date: new Date('2026-11-10'),
+    summary: 'Working out what a role can really do before handing it to an agent.',
+  },
+];
+
+// Frontmatter dates parse as UTC midnight, so format in UTC to keep the same day.
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Jonathan Litardo | Cloud and AI agent security"
+  description="Jonathan Litardo is a cybersecurity engineer working on cloud security architecture, AI and agentic security, and IAM permission testing."
+>
+  <div class="mx-auto max-w-4xl px-5 sm:px-8">
+    <section class="py-16 md:py-28">
+      <h1
+        class="max-w-3xl text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl md:leading-[1.15]"
+      >
+        I design cloud security architecture and test what AI agents are actually allowed to do.
+      </h1>
+      <p class="mt-6 max-w-2xl text-ink-secondary md:text-lg md:leading-[1.65]">
+        I’m Jonathan Litardo, a cybersecurity engineer working on cloud security architecture, AI and
+        agentic security, and IAM permission testing. For each project I publish the setup, the test,
+        and the observed result.
+      </p>
+      <p class="mt-6">
+        <a href="/projects" class="text-link inline-block py-2.5">
+          Explore my projects <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </section>
+
+    <section aria-labelledby="featured-project" class="border-t border-line py-14 md:py-20">
+      <h2 id="featured-project" class="text-ink-secondary">Featured project</h2>
+      <h3 class="mt-2 text-2xl font-semibold leading-snug tracking-tight">
+        Acme Agent Identity Lab
+      </h3>
+      <p class="mt-4 max-w-2xl text-ink-secondary">
+        When a user delegates access to an AI agent, does the agent stay inside that scope? And when
+        the delegation is revoked, does access actually stop?
+      </p>
+      <p class="mt-3">
+        <a
+          href="/projects/acme-agent-identity-lab"
+          class="text-link inline-block py-2.5"
+        >
+          View case study <span aria-hidden="true">→</span>
+        </a>
+      </p>
+      <div class="mt-8">
+        <AuditExcerpt
+          caption="ACME-101: delegation and revocation"
+          note="Illustrative excerpt"
+          events={auditEvents}
+        />
+      </div>
+    </section>
+
+    <section aria-labelledby="latest-writing" class="border-t border-line py-14 md:py-20">
+      <h2 id="latest-writing" class="text-2xl font-semibold leading-snug tracking-tight">
+        Latest writing
+      </h2>
+      <ul class="mt-6 divide-y divide-line">
+        {
+          latestWriting.map(({ title, type, date, summary, href }) => (
+            <li class="py-6 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
+              <p class="flex gap-4 font-mono text-[0.8125rem] leading-7 text-muted md:flex-col md:gap-0">
+                <span class="font-medium text-ink-secondary">{type}</span>
+                <time datetime={date.toISOString().slice(0, 10)}>{dateFormat.format(date)}</time>
+              </p>
+              <div class="mt-1 md:mt-0">
+                <h3 class="text-lg font-medium leading-7">
+                  {href ? (
+                    <a href={href} class="hover:text-accent hover:underline hover:underline-offset-4">
+                      {title}
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </h3>
+                <p class="mt-1 text-ink-secondary">{summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

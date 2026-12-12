@@ -1,0 +1,36 @@
+---
+interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const links: FooterLink[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Shelf', href: '/shelf' },
+  { label: 'GitHub', href: 'https://github.com/jonathanlitardo', external: true },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jonathan-litardo', external: true },
+  { label: 'YouTube', href: 'https://www.youtube.com/@jonathan-litardo', external: true },
+  { label: 'contact@jonathanlitardo.com', href: 'mailto:contact@jonathanlitardo.com' },
+];
+---
+
+<footer class="border-t border-line">
+  <nav aria-label="Footer" class="mx-auto max-w-4xl px-5 py-4 sm:px-8 md:py-6">
+    <ul class="flex flex-wrap items-center gap-x-6">
+      {
+        links.map(({ label, href, external }) => (
+          <li>
+            <a
+              href={href}
+              rel={external ? 'noopener noreferrer' : undefined}
+              class="inline-flex min-h-11 min-w-11 items-center text-sm text-ink-secondary hover:text-accent hover:underline hover:underline-offset-4"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</footer>

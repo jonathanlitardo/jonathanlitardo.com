@@ -16,4 +16,7 @@ npm ci               # Clean install from lockfile
 npm run dev          # Local dev server
 npm run build        # TypeScript check (astro check) + static build
 npm run build:resume # Compile resume/resume.typ -> public/resume.pdf
+```
 
+## Contact
+Public inquiries: contact@jonathanlitardo.com

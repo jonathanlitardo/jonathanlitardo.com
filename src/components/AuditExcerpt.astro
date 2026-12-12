@@ -1,0 +1,52 @@
+---
+export interface AuditEvent {
+  event: string;
+  operation: string;
+  decision: 'ALLOW' | 'DENY';
+}
+
+interface Props {
+  caption: string;
+  /** Where the rows come from, such as "Illustrative excerpt" or a log file name. */
+  note?: string;
+  events: AuditEvent[];
+}
+
+const { caption, note, events } = Astro.props;
+---
+
+<div
+  class="overflow-x-auto rounded-md border border-line bg-surface"
+  role="region"
+  aria-label={caption}
+  tabindex="0"
+>
+  <table class="w-full min-w-[36rem] border-collapse text-left font-mono text-[0.8125rem]">
+    <caption class="border-b border-line px-4 py-3 text-left font-sans text-sm">
+      <span class="font-medium text-ink">{caption}</span>
+      {note && <span class="block text-muted">{note}</span>}
+    </caption>
+    <thead>
+      <tr class="border-b border-line text-ink-secondary">
+        <th scope="col" class="px-4 py-2.5 font-medium">Event</th>
+        <th scope="col" class="px-4 py-2.5 font-medium">Operation</th>
+        <th scope="col" class="px-4 py-2.5 font-medium">Decision</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-line">
+      {
+        events.map(({ event, operation, decision }) => (
+          <tr>
+            <td class="whitespace-nowrap px-4 py-2.5 text-ink-secondary">{event}</td>
+            <td class="whitespace-nowrap px-4 py-2.5 text-ink">{operation}</td>
+            <td class="px-4 py-2.5">
+              <span class:list={['pill', decision === 'ALLOW' ? 'pill-allow' : 'pill-deny']}>
+                {decision}
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

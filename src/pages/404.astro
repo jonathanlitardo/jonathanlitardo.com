@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Writing', href: '/writing' },
+];
+---
+
+<BaseLayout
+  title="Page not found | Jonathan Litardo"
+  description="This address doesn’t match any page on jonathanlitardo.com."
+  noindex={true}
+>
+  <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
+    <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Page not found</h1>
+    <p class="mt-4 text-ink-secondary">
+      This address doesn’t match any page on the site. The link may be old or mistyped.
+    </p>
+    <ul class="mt-6 flex flex-wrap gap-x-6">
+      {
+        links.map(({ label, href }) => (
+          <li>
+            <a href={href} class="text-link inline-flex min-h-11 min-w-11 items-center">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

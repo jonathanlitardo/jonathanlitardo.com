@@ -20,5 +20,11 @@ npm run build        # TypeScript check (astro check) + static build
 ## Updating the Resume
 The resume is compiled in a separate private repository. Copy the sanitized PDF to `public/Jonathan_Litardo_Resume.pdf`, check its text, links, and metadata for personal data, then commit it.
 
+Refresh the phone preview each time the PDF changes (macOS, needs `cwebp`), keeping it at 1236×1600:
+
+```bash
+qlmanage -t -s 1600 -o /tmp public/Jonathan_Litardo_Resume.pdf && cwebp -q 90 /tmp/Jonathan_Litardo_Resume.pdf.png -o public/resume-preview.webp
+```
+
 ## Contact
 Public inquiries: contact@jonathanlitardo.com

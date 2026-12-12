@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Brief {
+  id: string;
+  title: string;
+  audience: string;
+  covers: string[];
+  outcome: string;
+}
+
+// Each entry renders as its own section, so a new offer is one more entry here.
+const briefs: Brief[] = [
+  {
+    id: 'iam-access-mapping',
+    title: 'IAM access mapping & least-privilege review',
+    audience: 'For teams that need to know what a role, user, or workload can really do.',
+    covers: [
+      'Effective permissions across identity policies, permissions boundaries, SCPs, RCPs, and resource policies',
+      'Escalation paths, such as role passing and role assumption',
+      'Grants that are broader than the job needs',
+    ],
+    outcome:
+      'A permission map for each identity in scope, how each line was checked, and narrower policies to replace the broad ones.',
+  },
+  {
+    id: 'agent-boundary-testing',
+    title: 'AI agent permission boundary testing & cloud hardening',
+    audience: 'For teams giving AI agents access to cloud accounts, internal APIs, or MCP tools.',
+    covers: [
+      'Delegation scopes: whether the agent stays inside the access it was given',
+      'Revocation: whether access stops everywhere, including cached tokens and sub-agents',
+      'Guardrails: IAM controls that still hold when an agent ignores its instructions',
+    ],
+    outcome:
+      'A test plan with an expected decision for each step, the observed result, the log evidence, and the steps to run it again.',
+  },
+];
+---
+
+<BaseLayout
+  title="Work with me | Jonathan Litardo"
+  description="Scoped security engineering help for technical teams: IAM access mapping, least-privilege review, and AI agent permission testing."
+>
+  <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
+    <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Work with me</h1>
+    <div class="mt-6 space-y-4 text-ink-secondary">
+      <p class="text-ink md:text-lg md:leading-[1.65]">
+        I take on small, scoped security engineering work for technical teams: mapping what
+        identities can do in AWS, and testing whether AI agents stay inside the access they were
+        given.
+      </p>
+      <p>
+        Work starts with a written scope: the systems covered, the access I need, and what you get
+        at the end. Mapping uses read-only credentials. Active tests run only on systems you own and
+        have authorized me to test.
+      </p>
+    </div>
+
+    {
+      briefs.map(({ id, title, audience, covers, outcome }) => (
+        <section aria-labelledby={id} class="mt-14 border-t border-line pt-8 md:mt-16">
+          <h2 id={id} class="text-balance text-2xl font-semibold leading-snug tracking-tight">
+            {title}
+          </h2>
+          <p class="mt-3 text-ink-secondary">{audience}</p>
+          <div class="mt-6 space-y-6">
+            <div class="md:grid md:grid-cols-[9rem_1fr] md:gap-8">
+              <h3 class="font-medium">What it covers</h3>
+              <ul class="mt-2 list-disc space-y-2 pl-5 text-ink-secondary marker:text-muted md:mt-0">
+                {covers.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="md:grid md:grid-cols-[9rem_1fr] md:gap-8">
+              <h3 class="font-medium">What you get</h3>
+              <p class="mt-2 text-ink-secondary md:mt-0">{outcome}</p>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
+    <section aria-labelledby="contact" class="mt-14 border-t border-line pt-8 md:mt-16">
+      <h2 id="contact" class="text-2xl font-semibold leading-snug tracking-tight">Get in touch</h2>
+      <p class="mt-3 text-ink-secondary">
+        Email is best. Tell me what you want reviewed or tested, which systems are involved, and
+        when you need it. Please don’t send credentials or sensitive data.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="mailto:contact@jonathanlitardo.com" class="btn btn-primary">
+          contact@jonathanlitardo.com
+        </a>
+        <a
+          href="https://www.linkedin.com/in/jonathan-litardo"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          Message me on LinkedIn
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

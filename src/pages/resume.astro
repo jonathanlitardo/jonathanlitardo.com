@@ -8,10 +8,7 @@ const href = `/${fileName}`;
 
 // npm scripts run from the project root.
 const hasPdf = existsSync(`public/${fileName}`);
-
-const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-md px-5 font-medium';
-const primaryClass = `${buttonClass} bg-accent text-page hover:bg-accent-hover`;
-const secondaryClass = `${buttonClass} border border-line text-ink hover:text-accent`;
+const hasPreview = existsSync('public/resume-preview.webp');
 ---
 
 <BaseLayout
@@ -29,10 +26,10 @@ const secondaryClass = `${buttonClass} border border-line text-ink hover:text-ac
       {
         hasPdf && (
           <div class="hidden shrink-0 gap-3 md:flex">
-            <a href={href} download={fileName} class={primaryClass}>
+            <a href={href} download={fileName} class="btn btn-primary">
               Download PDF
             </a>
-            <a href={href} target="_blank" rel="noopener noreferrer" class={secondaryClass}>
+            <a href={href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               Open in new tab
             </a>
           </div>
@@ -45,26 +42,53 @@ const secondaryClass = `${buttonClass} border border-line text-ink hover:text-ac
         <>
           {/* Framing works only because public/_headers allows it for this one file. */}
           <div class="mt-10 hidden overflow-hidden rounded-md border border-line bg-surface md:block">
-            {/* Lazy, so phones do not download a PDF that stays hidden. */}
+            {/*
+              Lazy, so phones do not download a PDF that stays hidden. Chromium hides its toolbar
+              and sidebar for these parameters; other browsers may ignore them.
+            */}
             <iframe
-              src={`${href}#view=FitH`}
+              src={`${href}#toolbar=0&navpanes=0&view=FitH`}
               title="Jonathan Litardo — Resume"
               loading="lazy"
-              class="h-[80vh] min-h-[760px] w-full"
+              class="aspect-[8.5/11] w-full"
             />
           </div>
 
-          <div class="mt-8 rounded-md border border-line bg-surface p-5 md:hidden">
-            <p class="text-ink-secondary">The resume opens in your phone’s PDF viewer.</p>
-            <div class="mt-4 flex flex-col gap-3">
-              <a href={href} target="_blank" rel="noopener noreferrer" class={primaryClass}>
-                Open full-screen PDF
-              </a>
-              <a href={href} download={fileName} class={secondaryClass}>
-                Download PDF
-              </a>
+          {hasPreview ? (
+            <div class="mt-6 md:hidden">
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <a href={href} download={fileName} class="btn btn-primary">
+                  Download PDF
+                </a>
+                <a href={href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  Open full-screen PDF
+                </a>
+              </div>
+              <div class="mt-6 overflow-hidden rounded-md border border-line bg-white">
+                {/* Lazy, so desktops do not download an image that stays hidden. */}
+                <img
+                  src="/resume-preview.webp"
+                  width="1236"
+                  height="1600"
+                  alt="Preview of Jonathan Litardo’s resume. The PDF has the same content as text."
+                  loading="lazy"
+                  class="w-full"
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            <div class="mt-8 rounded-md border border-line bg-surface p-5 md:hidden">
+              <p class="text-ink-secondary">The resume opens in your phone’s PDF viewer.</p>
+              <div class="mt-4 flex flex-col gap-3">
+                <a href={href} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open full-screen PDF
+                </a>
+                <a href={href} download={fileName} class="btn btn-secondary">
+                  Download PDF
+                </a>
+              </div>
+            </div>
+          )}
         </>
       ) : (
         <p class="mt-8 text-muted">

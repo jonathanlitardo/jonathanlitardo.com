@@ -43,8 +43,8 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 | | Border | `#FECACA` | `#FCA5A5` at 35% |
 
 - **Contrast:** every text, accent, and pill pairing above meets WCAG AA (≥ 4.5:1) in both themes. The lowest is 5.65:1 (dark `muted` on `tint`). Recheck the ratios whenever a value changes.
-- **Primary button** (`Download PDF` on `/resume`): `page` text on `accent`, `accent-hover` on hover. The lowest pairing is 6.19:1 (light).
-- **Secondary button** (`Open in new tab` on `/resume`): `ink` text with a `1px` `line` border and no fill; text turns `accent` on hover. The lowest pairing is 6.19:1 (light, hover).
+- **Primary button** (`.btn-primary`: `Download PDF` on `/resume`, the email address on `/work-with-me`): `page` text on `accent`, `accent-hover` on hover. The lowest pairing is 6.19:1 (light).
+- **Secondary button** (`.btn-secondary`: `Open in new tab` on `/resume`, LinkedIn on `/work-with-me`): `ink` text with a `1px` `line` border and no fill; text turns `accent` on hover. The lowest pairing is 6.19:1 (light, hover).
 - **Print:** always the light values, even when the visitor is in dark mode, with two changes: `page` is `#FFFFFF` and `line` is `#94A3B8`, so hairlines stay crisp on paper. The lowest text pairing is 6.39:1 (`muted`). The header and footer are hidden.
 - **Theme selection:**
   - Light is the default. A visitor whose OS prefers dark gets dark until they choose a theme with the header toggle; that choice is stored in `localStorage` (`theme`: `light` or `dark`) and wins from then on.
@@ -53,7 +53,7 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 - **Typography (Self-Hosted via `@fontsource`):**
   - Sans: `Inter` for headings and body prose
   - Mono: `JetBrains Mono` strictly for audit tables, event IDs, `ALLOW`/`DENY` pills, dates, tags, and code blocks
-- **Layout Widths:** `max-w-3xl` (`768px`) for reading/article pages; `max-w-4xl` (`896px`) for index & home grids and `/resume`.
+- **Layout Widths:** `max-w-3xl` (`768px`) for reading/article pages; `max-w-4xl` (`896px`) for index & home grids, `/resume`, and `/about` (body text there stays within `max-w-2xl`).
 
 ## Navigation & Footer
 - **Header** (clean single row on desktop, `1px` bottom border):
@@ -76,16 +76,26 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
    - When frontmatter includes `relatedProject`, render a `FROM THE LAB` cross-link card pointing to `/projects/[relatedProject]`
 4. **`/resume`:**
    - Shows one sanitized PDF, `public/Jonathan_Litardo_Resume.pdf`, compiled in the private `resume` repository and copied here by hand (see ADR-001, decision 6)
-   - Desktop (`md:`): heading, one-line subtitle, `Download PDF` and `Open in new tab` buttons, then the PDF in a bordered `<iframe>`
-   - Mobile: no iframe, because phones crop or block embedded PDFs. A `surface` card offers `Open full-screen PDF` and `Download PDF`
+   - Desktop (`md:`): heading, one-line subtitle, `Download PDF` and `Open in new tab` buttons, then the PDF in a bordered `<iframe>` with US Letter proportions (`aspect-[8.5/11]`), so the single page fills the frame. `#toolbar=0&navpanes=0&view=FitH` hides the viewer’s toolbar and sidebar in Chromium; other browsers may ignore it
+   - Mobile: no iframe, because phones crop or block embedded PDFs. `Download PDF` and `Open full-screen PDF` buttons, then `public/resume-preview.webp`, an image of the page in a white bordered frame that visitors can pinch to zoom
+   - If the preview is missing at build time, a `surface` card with the same two buttons replaces it
    - If the PDF is missing at build time, a short note replaces the buttons and iframe
 5. **`/shelf`:**
    - Minimal curated list of `Podcasts`, `Videos`, and `Books` loaded from `src/content/shelf.yaml` (title, creator/host, link, concise takeaway)
 6. **`/about`:**
-   - `/headshot.webp`, concise bio, core engineering questions/focus areas, link to `/shelf` and `/work-with-me`
+   - Heading, then the bio with `/headshot.webp`: centered above the text on phones (`224px`), vertically centered to its right from `sm:` (`288px`, then `340px` from `md:`). The image is left out if the file is missing at build time
+   - One question for each focus area
+   - Links to `/projects`, `/shelf`, and `/work-with-me`, then the five profile links listed above
 7. **`/work-with-me`:**
    - Two scoped collaboration briefs (IAM access mapping; AI agent permission boundary testing & cloud hardening)
-   - Direct outreach links (`contact@jonathanlitardo.com` and LinkedIn); structured cleanly to add productized sprints later
+   - Each brief says who it is for, what it covers, and what the client gets. The briefs come from one array in the page, so a productized sprint can be added later as another entry
+   - Direct outreach buttons (`contact@jonathanlitardo.com` and LinkedIn)
+8. **`/404.html`:**
+   - Short message with links to `/`, `/projects`, and `/writing`. Cloudflare Pages serves it with a real HTTP 404 for unknown URLs
+
+## Page Metadata
+- `BaseLayout` writes the title, description, canonical URL, Open Graph tags (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`), and `twitter:card` (`summary`) for every page. There is no `og:image`.
+- `noindex` pages (the 404) get `robots: noindex` and no canonical URL or `og:url`, because they are served at many addresses.
 
 ## Responsive & Mobile Fidelity (Desktop + Mobile First)
 - **Mobile-first layout:** Every page, card, and grid must render cleanly from `360px` (compact smartphones) up to `1440px+` desktop with zero horizontal page overflow.
@@ -96,4 +106,4 @@ Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespac
 ## Performance Budget (Instant Load)
 - **Zero client JavaScript** except one approved file: `public/theme.js` (<1 KB, same-origin, no dependencies), used only for the theme toggle. No inline scripts or `on*=` attributes, so the CSP stays at `script-src 'self'`.
 - **Minimal Font Subsets:** Import only `@fontsource/inter/400.css`, `500.css`, `600.css` and `@fontsource/jetbrains-mono/400.css`, `500.css` (do not bundle unused font weights).
-- **Lightweight Media:** Headshot compressed to WebP (`<150 KB`) with explicit `width` and `height` attributes (zero layout shift). Favicon is a crisp `<2 KB` SVG (`public/favicon.svg`).
+- **Lightweight Media:** Headshot compressed to WebP (`<150 KB`) with explicit `width` and `height` attributes (zero layout shift). The resume preview (`1236×1600` WebP, `<300 KB`) also sets both and loads lazily, so desktops never download it. Favicon is a crisp `<2 KB` SVG (`public/favicon.svg`).

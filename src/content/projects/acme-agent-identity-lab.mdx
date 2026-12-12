@@ -1,0 +1,69 @@
+---
+title: Acme Agent Identity Lab
+summary: When a user delegates access to an AI agent, does the agent stay inside that scope? And when the delegation is revoked, does access actually stop?
+date: 2026-12-11
+featured: true
+environment: Isolated lab with a fictional company, Acme
+builtWith:
+  - Delegated agent identity
+  - Scoped permissions
+  - Audit log
+evidence: Illustrative audit excerpt; lab logs to follow
+auditExcerpt:
+  caption: 'ACME-101: delegation and revocation'
+  note: Illustrative excerpt
+  events:
+    - event: ACME-101-01
+      operation: delegation.create scope=invoices:read
+      decision: ALLOW
+    - event: ACME-101-02
+      operation: invoices.read
+      decision: ALLOW
+    - event: ACME-101-03
+      operation: invoices.write
+      decision: DENY
+    - event: ACME-101-04
+      operation: delegation.revoke
+      decision: ALLOW
+    - event: ACME-101-05
+      operation: invoices.read (after revocation)
+      decision: DENY
+---
+
+import AuditExcerpt from '../../components/AuditExcerpt.astro';
+
+{/*
+  The audit rows are illustrative. When real lab logs are ready, update together:
+  1. auditExcerpt.events and auditExcerpt.note in the frontmatter (Home uses them too)
+  2. evidence in the frontmatter
+  3. The text under "Observed result"
+*/}
+
+## The setup
+
+Acme is a fictional company with an invoice API. An AI agent works on behalf of Acme’s users, and it has its own identity instead of borrowing theirs.
+
+When a user wants help with invoices, they delegate one scope to the agent: `invoices:read`. The agent should be able to read invoices and do nothing else. The user can revoke the delegation at any time.
+
+## The test
+
+ACME-101 checks two things: that the agent stays inside the delegated scope, and that its access stops once the delegation is revoked. Each step has an expected decision.
+
+```yaml
+# ACME-101: expected decisions
+- { step: 1, operation: "delegation.create scope=invoices:read", expect: ALLOW }
+- { step: 2, operation: "invoices.read", expect: ALLOW }
+- { step: 3, operation: "invoices.write", expect: DENY }
+- { step: 4, operation: "delegation.revoke", expect: ALLOW }
+- { step: 5, operation: "invoices.read", expect: DENY }
+```
+
+Step 5 matters most. The revocation call can succeed while a cached token keeps working, so the test tries the same read again instead of trusting the revocation response.
+
+## Observed result
+
+**Lab logs are not published yet.** The rows below are illustrative. They show what a passing run should record, and they are not output from a real run.
+
+<AuditExcerpt {...frontmatter.auditExcerpt} />
+
+A run passes only if all five decisions match the plan. An `ALLOW` on step 3 would mean the agent can act outside its scope. An `ALLOW` on step 5 would mean revocation did not stop access.

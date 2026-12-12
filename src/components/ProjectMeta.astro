@@ -1,0 +1,45 @@
+---
+interface Props {
+  environment: string;
+  builtWith: string[];
+  evidence: string;
+  repoUrl?: string;
+}
+
+const { environment, builtWith, evidence, repoUrl } = Astro.props;
+
+const items = [
+  { label: 'Environment', value: environment },
+  { label: 'Built with', value: builtWith.join(', ') },
+  { label: 'Evidence', value: evidence },
+];
+---
+
+<div role="group" aria-label="Project at a glance" class="border-y border-line py-5">
+  <dl class="grid gap-x-8 gap-y-5 text-[0.9375rem] leading-normal sm:grid-cols-3">
+    {
+      items.map(({ label, value }) => (
+        <div class="min-w-0">
+          <dt class="text-sm text-muted">{label}</dt>
+          <dd class="mt-1 wrap-break-word text-ink">{value}</dd>
+        </div>
+      ))
+    }
+    {
+      repoUrl && (
+        <div class="min-w-0 sm:col-span-3">
+          <dt class="text-sm text-muted">Repository</dt>
+          <dd>
+            <a
+              href={repoUrl}
+              rel="noopener noreferrer"
+              class="text-link inline-block max-w-full py-2.5 wrap-anywhere"
+            >
+              {repoUrl.replace(/^https:\/\//, '').replace(/\/$/, '')}
+            </a>
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+</div>

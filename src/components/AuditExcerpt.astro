@@ -15,7 +15,7 @@ interface Props {
 const { caption, note, events } = Astro.props;
 ---
 
-<div class="overflow-hidden rounded-md border border-evidence-line bg-evidence">
+<div class="not-prose overflow-hidden rounded-md border border-evidence-line bg-evidence text-ink">
   <div class="border-b border-evidence-line bg-evidence-header px-4 py-3 text-sm">
     <p class="font-medium">{caption}</p>
     {note && <p class="text-muted">{note}</p>}

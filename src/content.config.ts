@@ -1,0 +1,49 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const projects = defineCollection({
+  loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    featured: z.boolean().default(false),
+    environment: z.string(),
+    builtWith: z.array(z.string()),
+    evidence: z.string(),
+    // z.url() alone also accepts schemes such as javascript:.
+    repoUrl: z.url({ protocol: /^https$/ }).optional(),
+    draft: z.boolean().default(false),
+    // Same shape as the AuditExcerpt component's props.
+    auditExcerpt: z
+      .object({
+        caption: z.string(),
+        note: z.string().optional(),
+        events: z.array(
+          z.object({
+            event: z.string(),
+            operation: z.string(),
+            decision: z.enum(['ALLOW', 'DENY']),
+          }),
+        ),
+      })
+      .optional(),
+  }),
+});
+
+const writing = defineCollection({
+  loader: glob({ base: './src/content/writing', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    type: z.enum(['WRITE-UP', 'BLOG']),
+    date: z.coerce.date(),
+    summary: z.string(),
+    tags: z.array(z.string()),
+    // The project's file name, such as acme-agent-identity-lab.
+    relatedProject: reference('projects').optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, writing };

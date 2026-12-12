@@ -15,5 +15,11 @@ export default defineConfig({
     build: { assetsInlineLimit: 0 }
   },
 
+  // Code colors come from the --astro-code-* variables in src/styles/global.css, so they
+  // follow the light and dark themes. MDX inherits this.
+  markdown: {
+    shikiConfig: { theme: 'css-variables' }
+  },
+
   integrations: [mdx()]
 });

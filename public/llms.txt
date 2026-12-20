@@ -1,0 +1,27 @@
+# Jonathan Litardo
+
+> Personal site of Jonathan Litardo, a cybersecurity student working on cloud security architecture, AI and agentic security, IAM permission testing, and detection engineering.
+
+Each case study covers how the lab was built, what was tested, and what the evidence does and does not show.
+
+## Pages
+
+- [Projects](https://jonathanlitardo.com/projects/): Security lab case studies.
+- [Writing](https://jonathanlitardo.com/writing/): Index for write-ups and blog posts. No entries are published.
+- [Resume](https://jonathanlitardo.com/resume/): Resume as a PDF.
+- [Shelf](https://jonathanlitardo.com/shelf/): Security podcasts Jonathan listens to.
+- [About](https://jonathanlitardo.com/about/): Background, focus areas, and profile links.
+- [Contact](https://jonathanlitardo.com/contact/): How to get in touch, including about Summer 2027 internships.
+
+## Published work
+
+- [Defense-in-Depth Enterprise Security Lab](https://jonathanlitardo.com/projects/defense-in-depth-lab/): A six-zone lab network with two vendors' firewalls, MFA, a SIEM, and a workflow that turns an alert into a firewall block-group entry. University capstone, built by a team of three and since decommissioned. Jonathan led firewall policy, SIEM, and response automation. The workflow was tested with a simulated alert. Configs and redacted screenshots: https://github.com/jonathanlitardo/cyber470-defense-in-depth
+
+## Contact
+
+- Email: contact@jonathanlitardo.com
+
+## Feeds
+
+- [RSS](https://jonathanlitardo.com/rss.xml)
+- [Sitemap](https://jonathanlitardo.com/sitemap-index.xml)

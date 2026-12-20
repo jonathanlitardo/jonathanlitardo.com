@@ -1,16 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const topics = [
+  {
+    topic: 'Internships',
+    text: 'Summer 2027 roles in cybersecurity, cloud security, and AI security.',
+  },
+  {
+    topic: 'Questions and feedback',
+    text: 'Something in a lab or write-up that is unclear, wrong, or worth testing further.',
+  },
+  {
+    topic: 'Labs and collaboration',
+    text: 'Building or testing something together, such as agent identity or IAM permissions.',
+  },
+  {
+    topic: 'Talks, podcasts, and groups',
+    text: 'Security events, student groups, and conversations.',
+  },
+];
 ---
 
 <BaseLayout
   title="Contact | Jonathan Litardo"
-  description="Jonathan Litardo is open to Summer 2027 internships in cybersecurity, cloud security, and AI security."
+  description="Email Jonathan Litardo about Summer 2027 cybersecurity internships, questions on a lab or write-up, collaboration, talks, and podcasts."
 >
   <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
     <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Contact</h1>
     <div class="mt-6 space-y-4 text-ink-secondary">
       <p class="text-ink md:text-lg md:leading-[1.65]">
-        I’m open to Summer 2027 internships in cybersecurity, cloud security, and AI security.
+        I’m open to Summer 2027 internships in cybersecurity, cloud security, and AI security, and
+        I’m glad to hear from anyone working on similar problems.
       </p>
       <p>
         Email is best. For background, see <a href="/resume" class="text-link">my resume</a> and{' '}
@@ -36,5 +56,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         GitHub
       </a>
     </div>
+
+    <section aria-labelledby="topics" class="mt-14 md:mt-16">
+      <h2 id="topics" class="text-xl font-semibold leading-7 tracking-tight">What to write about</h2>
+      <dl class="mt-4">
+        {
+          topics.map(({ topic, text }) => (
+            <div class="border-t border-line py-4 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-6">
+              <dt class="font-medium">{topic}</dt>
+              <dd class="mt-1 text-ink-secondary sm:mt-0">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="border-t border-line pt-4 text-ink-secondary">
+        If it’s professional and not listed here, email me anyway.
+      </p>
+    </section>
+
+    <section aria-labelledby="include" class="mt-14 md:mt-16">
+      <h2 id="include" class="text-xl font-semibold leading-7 tracking-tight">What to include</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-secondary marker:text-muted">
+        <li>Who you are and where you work or study.</li>
+        <li>What you’re asking for, and any date I should know about.</li>
+        <li>A link to the role, event, project, or write-up you mean.</li>
+      </ul>
+    </section>
   </div>
 </BaseLayout>

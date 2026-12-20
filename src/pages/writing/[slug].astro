@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import FromTheLab from '../../components/FromTheLab.astro';
 import WritingMeta from '../../components/WritingMeta.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articleJsonLd } from '../../lib/seo';
 import { getPublishedWriting, readingMinutes } from '../../lib/writing';
 
 export async function getStaticPaths() {
@@ -19,7 +20,19 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 const project = relatedProject && (await getEntry(relatedProject));
 ---
 
-<BaseLayout title={`${title} | Jonathan Litardo`} description={summary}>
+<BaseLayout
+  title={`${title} | Jonathan Litardo`}
+  description={summary}
+  type="article"
+  publishedTime={date}
+  jsonLd={articleJsonLd({
+    type: type === 'BLOG' ? 'BlogPosting' : 'TechArticle',
+    headline: title,
+    description: summary,
+    datePublished: date,
+    url: new URL(Astro.url.pathname, Astro.site),
+  })}
+>
   <article class="mx-auto max-w-3xl px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-12">
     <p>
       <a href="/writing" class="text-link inline-block py-2.5">

@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,5 +22,9 @@ export default defineConfig({
     shikiConfig: { theme: 'css-variables' }
   },
 
-  integrations: [mdx()]
+  integrations: [
+    mdx(),
+    // Drafts never get a page, so they are never listed.
+    sitemap({ filter: (page) => !/^\/404(\.html|\/)?$/.test(new URL(page).pathname) })
+  ]
 });

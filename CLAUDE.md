@@ -17,7 +17,8 @@
 - NEVER add neon colors, glowing cards, mesh gradients, glassmorphism, floating particles, typing animations, scroll-reveal bounce effects, or skill-percentage bars.
 - Zero client-side JavaScript unless explicitly approved. Approved exception (the only one): `public/theme.js`, a same-origin script under 1 KB used solely for the light/dark theme toggle. Load it with `<script is:inline src="/theme.js"></script>` (`is:inline` only tells Astro not to bundle it; the output is an external script).
 - Never add inline `<script>` blocks, inline `on*=` attributes, or `'unsafe-inline'` in `script-src`. `script-src 'self'` in `public/_headers` stays as is.
-- Colors come only from the "Sweet Spot" palette in `docs/DESIGN-SPEC.md` (warm off-white, midnight navy, cobalt), through the semantic tokens in `src/styles/global.css`. Every UI change must work in both light and dark themes at WCAG AA (≥ 4.5:1).
+- Non-executable `<script type="application/ld+json">` structured data is explicitly allowed alongside `public/theme.js`; always render it through `serializeJsonLd` in `src/lib/seo.ts`, which escapes `<`, `>`, and `&`. Do not remove it.
+- Colors come only from the "Sweet Spot" palette in `docs/DESIGN-SPEC.md` (light: warm off-white, midnight navy, cobalt; dark: warm ink-charcoal, paper off-white, slate-blue), through the semantic tokens in `src/styles/global.css`. Every UI change must work in both light and dark themes at WCAG AA (≥ 4.5:1).
 - Mobile-first fidelity from `360px` to `1440px+`: zero horizontal overflow, zero-JS mobile nav, and `overflow-x-auto` around all tables and code blocks.
 - Import ONLY needed font weights (`inter` 400/500/600 and `jetbrains-mono` 400/500).
 - Reserve monospace strictly for audit logs, event IDs, `ALLOW`/`DENY` badges, dates/tags, and code blocks.

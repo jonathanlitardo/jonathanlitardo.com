@@ -31,7 +31,12 @@ jobs:
       - name: Typecheck & build static site
         run: npm run build
 
-      - name: Verify security headers & security.txt exist in build output
+      - name: Verify security headers, security.txt & discovery files exist in build output
         run: |
           test -f dist/_headers
           test -f dist/.well-known/security.txt
+          test -f dist/robots.txt
+          test -f dist/rss.xml
+          test -f dist/sitemap-index.xml
+          test -f dist/llms.txt
+          test -f dist/og-default.png

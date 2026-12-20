@@ -40,6 +40,10 @@
   --accent: #2457c5;
   --accent-hover: #1b439e;
 
+  --link: var(--accent);
+  --link-line: var(--accent);
+  --link-hover: var(--accent-hover);
+
   --evidence: #ffffff;
   --evidence-header: #f1f4f8;
   --evidence-line: #dce3ec;
@@ -53,29 +57,36 @@
 
   @variant dark {
     color-scheme: dark;
+    /* Keeps light text from blooming on macOS. */
+    -webkit-font-smoothing: antialiased;
 
-    --page: #0b1730;
-    --surface: #112040;
-    --tint: #16284f;
-    --line: #22365e;
+    --page: #141413;
+    --surface: #1c1b1a;
+    --tint: #242321;
+    --line: #2e2d2a;
 
-    --ink: #f3f6fa;
-    --ink-secondary: #cbd5e1;
-    --muted: #94a3b8;
+    --ink: #eceae4;
+    --ink-secondary: #b7b4ac;
+    --muted: #98958d;
 
-    --accent: #7cb2ff;
-    --accent-hover: #a8ccff;
+    --accent: #8fb3e8;
+    --accent-hover: #b4cef2;
 
-    --evidence: #071024;
-    --evidence-header: #0d1b38;
-    --evidence-line: #22365e;
+    /* Links read as text here, so the underline must stay at 3:1 or more. */
+    --link: var(--ink);
+    --link-line: #706e66;
+    --link-hover: var(--accent);
+
+    --evidence: #0e0e0d;
+    --evidence-header: #171615;
+    --evidence-line: #2e2d2a;
 
     --allow: #6ee7b7;
-    --allow-bg: rgb(110 231 183 / 0.12);
-    --allow-line: rgb(110 231 183 / 0.35);
+    --allow-bg: rgb(110 231 183 / 0.1);
+    --allow-line: rgb(110 231 183 / 0.28);
     --deny: #fca5a5;
-    --deny-bg: rgb(252 165 165 / 0.12);
-    --deny-line: rgb(252 165 165 / 0.35);
+    --deny-bg: rgb(252 165 165 / 0.1);
+    --deny-line: rgb(252 165 165 / 0.28);
   }
 }
 
@@ -127,15 +138,17 @@
 
 @layer components {
   .text-link {
-    color: var(--accent);
+    color: var(--link);
     font-weight: 500;
     text-decoration-line: underline;
+    text-decoration-color: var(--link-line);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
   .text-link:hover {
-    color: var(--accent-hover);
+    color: var(--link-hover);
+    text-decoration-color: var(--link-hover);
     text-decoration-thickness: 2px;
   }
 
@@ -201,7 +214,7 @@
     --tw-prose-headings: var(--ink);
     --tw-prose-bold: var(--ink);
     --tw-prose-quotes: var(--ink);
-    --tw-prose-links: var(--accent);
+    --tw-prose-links: var(--link);
     --tw-prose-counters: var(--muted);
     --tw-prose-bullets: var(--muted);
     --tw-prose-captions: var(--muted);
@@ -239,12 +252,14 @@
   }
 
   .prose :where(a):not(:where(.not-prose *)) {
+    text-decoration-color: var(--link-line);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
   .prose :where(a:hover):not(:where(.not-prose *)) {
-    color: var(--accent-hover);
+    color: var(--link-hover);
+    text-decoration-color: var(--link-hover);
     text-decoration-thickness: 2px;
   }
 

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ProjectMeta from '../../components/ProjectMeta.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articleJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -9,11 +10,24 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, environment, builtWith, evidence, role, status, repoUrl } = project.data;
+const { title, summary, date, environment, builtWith, evidence, role, status, repoUrl } =
+  project.data;
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={`${title} | Jonathan Litardo`} description={summary}>
+<BaseLayout
+  title={`${title} | Jonathan Litardo`}
+  description={summary}
+  type="article"
+  publishedTime={date}
+  jsonLd={articleJsonLd({
+    type: 'TechArticle',
+    headline: title,
+    description: summary,
+    datePublished: date,
+    url: new URL(Astro.url.pathname, Astro.site),
+  })}
+>
   <article class="mx-auto max-w-3xl px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-12">
     <p>
       <a href="/projects" class="text-link inline-block py-2.5">

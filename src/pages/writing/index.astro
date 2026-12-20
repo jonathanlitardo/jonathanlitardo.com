@@ -1,16 +1,21 @@
 ---
+import WritingList from '../../components/WritingList.astro';
 import WritingMeta from '../../components/WritingMeta.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedWriting, readingMinutes } from '../../lib/writing';
 
 const entries = await getPublishedWriting();
+
+// With one entry, a Featured section would only repeat the list.
+const featured =
+  entries.length > 1 ? entries.filter(({ data }) => data.featured).slice(0, 2) : [];
 ---
 
 <BaseLayout
   title="Writing | Jonathan Litardo"
   description="Security engineering write-ups and notes by Jonathan Litardo."
 >
-  <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20">
+  <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
     <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Writing</h1>
     {
       entries.length > 0 ? (
@@ -20,29 +25,46 @@ const entries = await getPublishedWriting();
             one point.
           </p>
 
-          <ul class="mt-10 divide-y divide-line border-t border-line md:mt-14">
-            {entries.map(({ id, body, data }) => (
-              <li class="py-8 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
-                <WritingMeta
-                  type={data.type}
-                  date={data.date}
-                  minutes={readingMinutes(body)}
-                  class="md:flex-col"
-                />
-                <div class="mt-1 md:mt-0">
-                  <h2 class="text-xl font-semibold leading-7 tracking-tight">
-                    <a
-                      href={`/writing/${id}`}
-                      class="hover:text-accent hover:underline hover:underline-offset-4"
-                    >
-                      {data.title}
-                    </a>
-                  </h2>
-                  <p class="mt-2 text-ink-secondary">{data.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {featured.length > 0 && (
+            <section aria-labelledby="featured" class="mt-12 border-t border-line pt-8 md:mt-14">
+              <h2 id="featured" class="text-ink-secondary">
+                Featured
+              </h2>
+              <ul class="mt-2 space-y-8">
+                {featured.map(({ id, body, data }) => (
+                  <li>
+                    <h3 class="text-xl font-semibold leading-snug tracking-tight">
+                      <a
+                        href={`/writing/${id}`}
+                        class="inline-flex py-2.5 hover:text-accent hover:underline hover:underline-offset-4"
+                      >
+                        {data.title}
+                      </a>
+                    </h3>
+                    <p class="text-ink-secondary">{data.summary}</p>
+                    <WritingMeta
+                      type={data.type}
+                      date={data.date}
+                      minutes={readingMinutes(body)}
+                      class="mt-2"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section aria-labelledby="all-entries" class="mt-12 md:mt-14">
+            <h2
+              id="all-entries"
+              class:list={[
+                featured.length > 0 ? 'mb-4 text-xl font-semibold leading-7 tracking-tight' : 'sr-only',
+              ]}
+            >
+              All entries
+            </h2>
+            <WritingList entries={entries} />
+          </section>
         </>
       ) : (
         <p class="mt-4 max-w-2xl text-ink-secondary">

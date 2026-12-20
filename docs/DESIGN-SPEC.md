@@ -59,7 +59,8 @@ Light mode is warm off-white, midnight navy, and cobalt. Dark mode is warm ink-c
 - **Typography (Self-Hosted via `@fontsource`):**
   - Sans: `Inter` for headings and body prose
   - Mono: `JetBrains Mono` strictly for audit tables, event IDs, `ALLOW`/`DENY` pills, dates, tags, and code blocks
-- **Layout Widths:** `max-w-3xl` (`768px`) for reading/article pages; `max-w-4xl` (`896px`) for index & home grids, `/resume`, and `/about` (body text there stays within `max-w-2xl`).
+- **Layout Widths:** `max-w-3xl` (`768px`) for reading/article pages, the `/writing` index, and `/contact`; `max-w-4xl` (`896px`) for the home page, the `/projects` index, `/shelf`, `/resume`, and `/about` (body text there stays within `max-w-2xl`).
+- **Boxes:** index pages use flat rows with `line` hairlines. Bordered boxes are only for real technical artifacts, such as `AuditExcerpt`, never for text.
 
 ## Navigation & Footer
 - **Header** (clean single row on desktop, `1px` bottom border):
@@ -71,15 +72,17 @@ Light mode is warm off-white, midnight navy, and cobalt. Dark mode is warm ink-c
 
 ## Routes & Page Structure
 1. **`/` (Home):**
-   - Crisp positioning statement + text link `Explore my projects →`
+   - Crisp positioning statement and intro, then a three-item list: `Security labs` → `/projects`, `Technical writing` → `/writing`, `Shelf` → `/shelf`. Until something is published, the writing line says the first write-ups are in progress
    - Featured Project section (the newest `featured` project), with a compact monospace `AuditExcerpt` table (`Event`, `Operation`, `Decision: ALLOW/DENY`) only when the project has real log rows
-   - Latest 3 entries from `/writing` (`WRITE-UP` / `BLOG` tag + date). Hidden while nothing is published
+   - Latest 3 entries from `/writing` as `WritingList` rows (date, title, `WRITE-UP` / `BLOG` tag). Hidden while nothing is published
 2. **`/projects` & `/projects/[slug]`:**
-   - Index with `Project at a glance` metadata (`Environment`, `Built with`, `Evidence`, and optional `Role` and `Status`). Team projects must set `role`
+   - Index, first part: the `featured` projects with `Project at a glance` metadata (`Environment`, `Built with`, `Evidence`, and optional `Role` and `Status`). Team projects must set `role`
+   - Index, second part: the `Labs & builds index` table (`Project`, `Focus / What it tests`, `Stack`) with every published project, newest first. The focus column shows the optional `focus` field, or `summary` without it
    - Case study layout: `Executive brief` (context, decisions, and tradeoffs), then `Technical deep dive` (`The setup`, `The test`, `Observed result`, `What the evidence doesn’t show`), plus repository link
    - Publish only work that was built and has evidence. Anything else stays `draft: true`
 3. **`/writing` & `/writing/[slug]`:**
-   - Unified collection tagged `WRITE-UP` or `BLOG`, showing date and reading time. While nothing is published, the index shows a short note that links to `/projects`
+   - Unified collection tagged `WRITE-UP` or `BLOG`. Article pages show date and reading time
+   - Index: `WritingList` rows (date, title, tag), newest first. With two or more published entries, up to two marked `featured: true` also appear above the list with summary and reading time. While nothing is published, the index shows a short note that links to `/projects`
    - When frontmatter includes `relatedProject`, render a `FROM THE LAB` cross-link card pointing to `/projects/[relatedProject]`
 4. **`/resume`:**
    - Shows one sanitized PDF, `public/Jonathan_Litardo_Resume.pdf`, compiled in the private `resume` repository and copied here by hand (see ADR-001, decision 6)
@@ -94,7 +97,8 @@ Light mode is warm off-white, midnight navy, and cobalt. Dark mode is warm ink-c
    - One question for each focus area
    - Links to `/projects`, `/shelf`, and `/contact`, then the five profile links listed above
 7. **`/contact`:**
-   - One line on Summer 2027 internships, links to `/resume` and `/projects`, then buttons for `contact@jonathanlitardo.com`, LinkedIn, and GitHub
+   - One line on Summer 2027 internships and similar work, links to `/resume` and `/projects`, then buttons for `contact@jonathanlitardo.com`, LinkedIn, and GitHub
+   - `What to write about` (hairline rows) and `What to include` (three details to put in the email)
    - No form: the site has no backend
 8. **`/404.html`:**
    - Short message with links to `/`, `/projects`, and `/writing`. Cloudflare Pages serves it with a real HTTP 404 for unknown URLs

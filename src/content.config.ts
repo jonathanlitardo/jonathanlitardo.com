@@ -7,6 +7,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // One line for the index table on /projects, which shows the summary without it.
+    focus: z.string().optional(),
     date: z.coerce.date(),
     featured: z.boolean().default(false),
     status: z.enum(['In progress', 'Complete', 'Archived']).optional(),
@@ -45,6 +47,8 @@ const writing = defineCollection({
     tags: z.array(z.string()),
     // The project's file name, such as acme-agent-identity-lab.
     relatedProject: reference('projects').optional(),
+    // Shown above the list on /writing once two or more entries are published.
+    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

@@ -68,7 +68,7 @@ Light mode is warm off-white, midnight navy, and cobalt. Dark mode is warm ink-c
   - Right: `Projects` · `Writing` · `Resume` · `About` · `Contact` · theme toggle (sun/moon icon, ≥44px tap target, `aria-label` names the action: `Switch to dark mode` / `Switch to light mode`; no `aria-pressed`)
   - Mobile: name on the left; theme toggle, then `Menu`, on the right
 - **Footer** (`1px` top border, compact row that wraps cleanly on mobile):
-  - `Home` · `Shelf` · `GitHub` · `LinkedIn` · `YouTube` · `contact@jonathanlitardo.com`
+  - `Home` · `Shelf` · `GitHub` · `LinkedIn` · `YouTube` · `RSS` · `contact@jonathanlitardo.com`
 
 ## Routes & Page Structure
 1. **`/` (Home):**
@@ -104,8 +104,21 @@ Light mode is warm off-white, midnight navy, and cobalt. Dark mode is warm ink-c
    - Short message with links to `/`, `/projects`, and `/writing`. Cloudflare Pages serves it with a real HTTP 404 for unknown URLs
 
 ## Page Metadata
-- `BaseLayout` writes the title, description, canonical URL, Open Graph tags (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`), and `twitter:card` (`summary`) for every page. There is no `og:image`.
-- `noindex` pages (the 404) get `robots: noindex` and no canonical URL or `og:url`, because they are served at many addresses.
+- `BaseLayout` writes the title, description, canonical URL, Open Graph tags (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` with its size and alt text), `twitter:card` (`summary_large_image`), and the RSS `alternate` link for every page.
+- `/projects/[slug]` and `/writing/[slug]` use `og:type` `article` and add `article:published_time` from the frontmatter `date`.
+- `noindex` pages (the 404) get `robots: noindex, follow` and no canonical URL or `og:url`, because they are served at many addresses.
+- **Social card:** `public/og-default.png`, a static `1200×630` PNG in the dark palette (`page`, `ink`, `muted`, `line`) with the name, focus line, and domain in Inter. If its text changes, update `og:image:alt` in `BaseLayout` too.
+- **Structured data (JSON-LD):** `Person` and `WebSite` on `/`, `TechArticle` on projects and write-ups, `BlogPosting` on blog posts. It sits in `<script type="application/ld+json">`, which browsers never execute, so `script-src 'self'` stays intact. Always pass it through `serializeJsonLd` in `src/lib/seo.ts`, which escapes `<`, `>`, `&`, `U+2028`, and `U+2029` so no frontmatter text can close the tag.
+
+## Discovery Files
+Drafts never appear in any of these.
+
+| File | Source | Content |
+|---|---|---|
+| `/sitemap-index.xml` | `@astrojs/sitemap` | Every indexable page; the 404 is filtered out |
+| `/rss.xml` | `src/pages/rss.xml.ts` | Published projects and writing, newest first, as plain text |
+| `/robots.txt` | `public/robots.txt` | Allows all crawlers and points to the sitemap |
+| `/llms.txt` | `public/llms.txt` | Plain summary of the site and its published work. Written by hand, so update it when something is published or unpublished |
 
 ## Responsive & Mobile Fidelity (Desktop + Mobile First)
 - **Mobile-first layout:** Every page, card, and grid must render cleanly from `360px` (compact smartphones) up to `1440px+` desktop with zero horizontal page overflow.

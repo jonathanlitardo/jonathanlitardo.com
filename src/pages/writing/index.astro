@@ -13,7 +13,9 @@ const featured =
 
 <BaseLayout
   title="Writing | Jonathan Litardo"
-  description="Security engineering write-ups and notes by Jonathan Litardo."
+  description={entries.length > 0
+    ? 'Security engineering write-ups and notes by Jonathan Litardo.'
+    : 'Writing by Jonathan Litardo on security engineering. No entries are published.'}
 >
   <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
     <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Writing</h1>

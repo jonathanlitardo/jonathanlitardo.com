@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import AuditExcerpt from '../components/AuditExcerpt.astro';
 import WritingList from '../components/WritingList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteJsonLd } from '../lib/seo';
 import { getPublishedWriting } from '../lib/writing';
 
 const [featured] = (
@@ -36,6 +37,7 @@ const pillars = [
 <BaseLayout
   title="Jonathan Litardo | Cloud and AI agent security"
   description="Jonathan Litardo is a cybersecurity student working on cloud security architecture, AI and agentic security, and IAM permission testing."
+  jsonLd={siteJsonLd(new URL('/', Astro.site))}
 >
   <div class="mx-auto max-w-4xl px-5 sm:px-8">
     <section class="py-16 md:py-28">

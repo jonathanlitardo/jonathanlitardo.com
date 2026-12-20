@@ -5,6 +5,7 @@
 - Tailwind v4 CSS-first config ONLY: load `@tailwindcss/typography` via `@plugin "@tailwindcss/typography";` inside `src/styles/global.css`. Do NOT create `tailwind.config.*`.
 - Content Collections live in `src/content.config.ts` using Astro's Content Layer API (`glob` / `file` loaders) — NOT `src/content/config.ts`.
 - The resume is a single sanitized PDF, `public/Jonathan_Litardo_Resume.pdf`, compiled in the separate private `resume` repo and copied here by hand. Never edit or regenerate it here, and never add resume data, templates, or an HTML copy of it to this repo.
+- When publishing a project or write-up (`draft: false`), add a matching entry to `public/llms.txt`.
 - Verification command after EVERY slice: `npm run build` (`astro check && astro build`). Fix all errors before finishing.
 - Dev server (when verifying locally): use `astro dev --background` and manage with `astro dev status`, `astro dev logs`, and `astro dev stop`.
 

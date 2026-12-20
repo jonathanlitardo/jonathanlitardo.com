@@ -14,36 +14,41 @@
 
 ## Visual Tokens ("Sweet Spot" Palette: Light Default + Dark Toggle)
 
-Warm off-white, midnight navy, and cobalt. The homepage keeps its high-whitespace editorial layout in both themes; light mode never gets a dark hero banner.
+Light mode is warm off-white, midnight navy, and cobalt. Dark mode is warm ink-charcoal with paper off-white text and a muted slate-blue accent, tuned for long reads. The homepage keeps its high-whitespace editorial layout in both themes; light mode never gets a dark hero banner.
 
 | Token | Use | Light | Dark (`html[data-theme="dark"]`) |
 |---|---|---|---|
-| `page` | Page background | `#FAFAF7` | `#0B1730` |
-| `surface` | Cards, menus | `#FFFFFF` | `#112040` |
-| `tint` | Subtle callouts | `#F1F4F8` | `#16284F` |
-| `line` | `1px` hairline borders (no heavy drop shadows) | `#DCE3EC` | `#22365E` |
-| `ink` | Primary text | `#0B1730` | `#F3F6FA` |
-| `ink-secondary` | Secondary text | `#334155` | `#CBD5E1` |
-| `muted` | Metadata | `#526075` | `#94A3B8` |
-| `accent` | Links, active indicators, focus ring | `#2457C5` | `#7CB2FF` |
-| `accent-hover` | Link hover | `#1B439E` | `#A8CCFF` |
-| `evidence` | Audit log panel | `#FFFFFF` | `#071024` |
-| `evidence-header` | Audit panel caption bar | `#F1F4F8` | `#0D1B38` |
-| `evidence-line` | Audit panel borders | `#DCE3EC` | `#22365E` |
+| `page` | Page background | `#FAFAF7` | `#141413` |
+| `surface` | Cards, menus | `#FFFFFF` | `#1C1B1A` |
+| `tint` | Subtle callouts | `#F1F4F8` | `#242321` |
+| `line` | `1px` hairline borders (no heavy drop shadows) | `#DCE3EC` | `#2E2D2A` |
+| `ink` | Primary text | `#0B1730` | `#ECEAE4` |
+| `ink-secondary` | Secondary text | `#334155` | `#B7B4AC` |
+| `muted` | Metadata | `#526075` | `#98958D` |
+| `accent` | Active indicators, focus ring, primary button, links (light), link hover (dark) | `#2457C5` | `#8FB3E8` |
+| `accent-hover` | Primary button hover, link hover (light) | `#1B439E` | `#B4CEF2` |
+| `link` | Link text | `#2457C5` (`accent`) | `#ECEAE4` (`ink`) |
+| `link-line` | Link underline | `#2457C5` (`accent`) | `#706E66` |
+| `link-hover` | Link text and underline on hover | `#1B439E` (`accent-hover`) | `#8FB3E8` (`accent`) |
+| `evidence` | Audit log panel | `#FFFFFF` | `#0E0E0D` |
+| `evidence-header` | Audit panel caption bar | `#F1F4F8` | `#171615` |
+| `evidence-line` | Audit panel borders | `#DCE3EC` | `#2E2D2A` |
 
-- **Evidence panels follow the theme:** a white panel with a tinted caption bar in light mode, deep navy in dark mode. Text and focus ring use the standard `ink`, `ink-secondary`, `muted`, and `accent` tokens.
+- **Evidence panels follow the theme:** a white panel with a tinted caption bar in light mode, near-black warm ink in dark mode. Text and focus ring use the standard `ink`, `ink-secondary`, `muted`, and `accent` tokens.
 - **Monospace Status Pills** (use only on `evidence` surfaces):
 
 | Pill | Part | Light | Dark |
 |---|---|---|---|
 | `ALLOW` | Text | `#065F46` | `#6EE7B7` |
-| | Background | `#ECFDF5` | `#6EE7B7` at 12% |
-| | Border | `#A7F3D0` | `#6EE7B7` at 35% |
+| | Background | `#ECFDF5` | `#6EE7B7` at 10% |
+| | Border | `#A7F3D0` | `#6EE7B7` at 28% |
 | `DENY` | Text | `#991B1B` | `#FCA5A5` |
-| | Background | `#FEF2F2` | `#FCA5A5` at 12% |
-| | Border | `#FECACA` | `#FCA5A5` at 35% |
+| | Background | `#FEF2F2` | `#FCA5A5` at 10% |
+| | Border | `#FECACA` | `#FCA5A5` at 28% |
 
-- **Contrast:** every text, accent, and pill pairing above meets WCAG AA (≥ 4.5:1) in both themes. The lowest is 5.65:1 (dark `muted` on `tint`). Recheck the ratios whenever a value changes.
+- **Links** (`.text-link` and links in article text): `link` text with a `1px` `link-line` underline, `4px` offset. In dark mode they read as normal text until hover, so the underline is the main cue and must stay at or above 3:1 on every surface.
+- **Contrast:** every text, accent, and pill pairing above meets WCAG AA (≥ 4.5:1) in both themes. The lowest is 5.25:1 (dark `muted` on `tint`). The lowest dark `link-line` pairing is 3.07:1 (on `tint`). Recheck the ratios whenever a value changes.
+- **Font smoothing:** dark mode sets `-webkit-font-smoothing: antialiased`, so light text does not bloom on macOS. Light mode keeps the system default.
 - **Primary button** (`.btn-primary`: `Download PDF` on `/resume`, the email address on `/contact`): `page` text on `accent`, `accent-hover` on hover. The lowest pairing is 6.19:1 (light).
 - **Secondary button** (`.btn-secondary`: `Open in new tab` on `/resume`, LinkedIn and GitHub on `/contact`): `ink` text with a `1px` `line` border and no fill; text turns `accent` on hover. The lowest pairing is 6.19:1 (light, hover).
 - **Print:** always the light values, even when the visitor is in dark mode, with two changes: `page` is `#FFFFFF` and `line` is `#94A3B8`, so hairlines stay crisp on paper. The lowest text pairing is 6.39:1 (`muted`). The header and footer are hidden.
